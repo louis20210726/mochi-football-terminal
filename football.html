@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>麻糬足球研究終端｜Quant Research Desk</title>
+  <meta name="description" content="麻糬足球研究終端：原創量化研究風格，提供台北 24 小時制八大賽事 V1 賽前鎖單、模型與市場去水雙環對照、三向機率、近五場明細與角球區間。">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="麻糬足球">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/terminal.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><text x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='800' fill='%23FFFFFF'>MQ</text></svg>">
+</head>
+<body>
+  <header id="edition-header" class="masthead" aria-label="頂部導覽與覆蓋狀態"></header>
+
+  <main class="desk">
+    <section id="summary-root" aria-label="今日鎖定索引"></section>
+    <section id="review-wall-root" aria-label="檢討牆"></section>
+    <section id="cards-root" class="cards-stack" aria-label="逐場量化分析"></section>
+    <section id="preview-root" aria-label="下一輪預研"></section>
+    <footer id="terminal-footer" class="footer-line"></footer>
+  </main>
+
+  <button id="fab-top" type="button" class="fab-top" aria-label="回到頂部">↑</button>
+
+  <script type="module">
+    import { mountMochiTerminal } from './assets/terminal.js';
+    mountMochiTerminal();
+  </script>
+</body>
+</html>
