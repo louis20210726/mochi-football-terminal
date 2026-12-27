@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "editionId": "2026-12-27:morning",
+  "periodDate": "2026-12-27",
+  "snapshotHash": "bbf9d36e37049fbd9d797f6ea23197f14fe50b88ff2fa5b633a4e1a726fde942",
+  "assetPath": "data/editions/2026-12-27_morning-d8cf96be48.json",
+  "assetSha256": "d8cf96be485050cf70b24b8d3ec6943e44fea5f20c5a5adaf106e7f072ed67fb",
+  "publishedAtUtc": "2026-12-27T06:00:13.357Z",
+  "publishedAtTaipei": "2026-12-27 14:00",
+  "publicState": "ready"
+}
