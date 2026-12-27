@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "editionId": "2026-12-27:morning",
-  "periodDate": "2026-12-27",
-  "snapshotHash": "bbf9d36e37049fbd9d797f6ea23197f14fe50b88ff2fa5b633a4e1a726fde942",
-  "assetPath": "data/editions/2026-12-27_morning-1480c0d302.json",
-  "assetSha256": "1480c0d3028fdcc7dd5d551e0476d22ffe201440096b020e11a135a8a0c79b44",
-  "publishedAtUtc": "2026-12-27T18:19:22.101Z",
-  "publishedAtTaipei": "2026-12-28 02:19",
-  "publicState": "ready"
+  "editionId": "2026-12-28:morning",
+  "periodDate": "2026-12-28",
+  "snapshotHash": "1c0f7016bf345f5f87124f6a6ac8d24a8dd5f99bb882bfc93067b66040b9bab4",
+  "assetPath": "data/editions/2026-12-28_morning-bd9a285ebd.json",
+  "assetSha256": "bd9a285ebd76ddc7db021f2a2791c75e45b3293a4381587a2aa078a234953293",
+  "publishedAtUtc": "2026-12-27T23:24:54.577Z",
+  "publishedAtTaipei": "2026-12-28 07:24",
+  "publicState": "empty"
 }
