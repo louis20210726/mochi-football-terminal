@@ -249,6 +249,15 @@ function renderStatusBar(container, data, extraError = null) {
   container.appendChild(el('div', { className: 'status-bar' }, children));
 }
 
+function formatPrimaryPickLabel(primaryMarket, homeName, awayName) {
+  if (primaryMarket === '主勝') return `主勝（${homeName} 勝）`;
+  if (primaryMarket === '客勝') return `客勝（${awayName} 勝）`;
+  if (primaryMarket === '和局') return '和局（90 分鐘平手）';
+  if (primaryMarket === '大 2.5') return '大 2.5（全場進球 ≥ 3 球）';
+  if (primaryMarket === '小 2.5') return '小 2.5（全場進球 ≤ 2 球）';
+  return primaryMarket || '待定';
+}
+
 function buildMatchdayCard(item, { isPreview = false } = {}) {
   const rank = isPreview ? item.previewRank : item.rank;
   const rankStr = String(rank).padStart(2, '0');
@@ -272,28 +281,34 @@ function buildMatchdayCard(item, { isPreview = false } = {}) {
 
   const homeInitial = String(item.homeName || '主').slice(0, 1);
   const awayInitial = String(item.awayName || '客').slice(0, 1);
+  const pickReadable = formatPrimaryPickLabel(primaryMarket, item.homeName, item.awayName);
 
   const bodyKids = [
-    // Arena: Team Crests + Circular Verdict Ring
-    el('div', { className: 'mc-arena' }, [
-      el('div', { className: 'mc-matchup' }, [
-        el('div', { className: 'team-line' }, [
-          el('span', { className: 'team-crest home', 'aria-hidden': 'true', text: homeInitial }),
-          el('div', { className: 'team-txt' }, [
-            el('div', { className: 'team-zh' }, [item.homeName, el('span', { className: 'side-chip', text: '主' })]),
-            el('div', { className: 'team-en', text: item.homeEn || item.homeNameEn || '' }),
-          ]),
-        ]),
-        el('div', { className: 'team-line' }, [
-          el('span', { className: 'team-crest away', 'aria-hidden': 'true', text: awayInitial }),
-          el('div', { className: 'team-txt' }, [
-            el('div', { className: 'team-zh' }, [item.awayName, el('span', { className: 'side-chip', text: '客' })]),
-            el('div', { className: 'team-en', text: item.awayEn || item.awayNameEn || '' }),
-          ]),
+    // Prominent Verdict Banner: Unmistakable Primary Pick + Prob
+    el('div', { className: `mc-verdict ${isPreview ? 'is-preview' : ''}` }, [
+      el('div', { className: 'mc-verdict-left' }, [
+        el('span', { className: 'mc-verdict-kicker', text: `信心首選 #${rank}（五項機率最高）` }),
+        el('span', { className: 'mc-verdict-pick', text: `${rank}. ${pickReadable}` }),
+      ]),
+      el('span', { className: 'mc-verdict-prob', text: fmtPct(primaryProb, 1) }),
+    ]),
+
+    // Compact Scoreboard Matchup
+    el('div', { className: 'mc-matchup' }, [
+      el('div', { className: 'team-line' }, [
+        el('span', { className: 'team-crest home', 'aria-hidden': 'true', text: homeInitial }),
+        el('div', { className: 'team-txt' }, [
+          el('div', { className: 'team-zh', text: `${item.homeName}` }),
+          el('div', { className: 'team-en', text: `主 · ${item.homeEn || item.homeNameEn || ''}` }),
         ]),
       ]),
-      el('div', { className: 'verdict-ring-wrap' }, [
-        buildVerdictRingSvg(primaryProb * 100, primaryMarket, isPreview),
+      el('span', { className: 'vs-pill', text: 'VS' }),
+      el('div', { className: 'team-line away' }, [
+        el('span', { className: 'team-crest away', 'aria-hidden': 'true', text: awayInitial }),
+        el('div', { className: 'team-txt' }, [
+          el('div', { className: 'team-zh', text: `${item.awayName}` }),
+          el('div', { className: 'team-en', text: `客 · ${item.awayEn || item.awayNameEn || ''}` }),
+        ]),
       ]),
     ]),
 
@@ -305,7 +320,7 @@ function buildMatchdayCard(item, { isPreview = false } = {}) {
           el('span', { className: 'v-d', text: `和局 ${pct3.draw}%` }),
           el('span', { className: 'v-a', text: `客勝 ${pct3.away}%` }),
         ]),
-        el('span', { className: 'mc-1x2-top', text: `三向：${threeWayTop}` }),
+        el('span', { className: 'mc-1x2-top', text: `勝負傾向：${threeWayTop}` }),
       ]),
       el('div', { className: 'pill-track', 'aria-hidden': 'true' }, [
         el('div', { className: 'seg-h', style: `width:${pct3.home}%;` }),
@@ -314,7 +329,7 @@ function buildMatchdayCard(item, { isPreview = false } = {}) {
       ]),
     ]),
 
-    // 3 Spacious Rounded Football Stat Cards (zero truncation!)
+    // 3 Spacious Rounded Football Stat Cards
     el('div', { className: 'mc-pills' }, [
       el('div', { className: 'stat-card' }, [
         el('span', { className: 'stat-lbl', text: '大小 2.5' }),
@@ -322,7 +337,7 @@ function buildMatchdayCard(item, { isPreview = false } = {}) {
         el('span', { className: 'stat-sub', text: '大球 / 小球' }),
       ]),
       el('div', { className: 'stat-card' }, [
-        el('span', { className: 'stat-lbl', text: '角球預測' }),
+        el('span', { className: 'stat-lbl', text: '角球預測（獨立）' }),
         el('span', { className: 'stat-val', text: `${fmtNum(corners.mean, 1)} 顆` }),
         el('span', { className: 'stat-sub', text: `區間 ${corners.rangeText}` }),
       ]),
