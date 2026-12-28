@@ -1,10 +1,10 @@
 /**
- * 麻糬足球研究終端｜Bloomberg Institutional Quant Terminal Frontend
+ * 麻糬足球研究終端｜原創「球場戰術誌 Matchday Studio」前端
  * 嚴格只呈現「通過 V1 算法驗證之信心首選（最多 5 場）」與「檢討牆」，零冗餘、預設展開、428px 手機優先。
  */
 
-const LAST_HEALTHY_KEY = 'mochi_football_last_healthy_v3';
-const THEME_KEY = 'mochi_football_theme_v3';
+const LAST_HEALTHY_KEY = 'mochi_football_last_healthy_v4';
+const THEME_KEY = 'mochi_football_theme_v4';
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -38,9 +38,56 @@ function fmtNum(v, d = 2) {
   return typeof v === 'number' && Number.isFinite(v) ? v.toFixed(d) : '—';
 }
 
-function seqChips(seq) {
+function buildPitchCrestSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('aria-hidden', 'true');
+  const mk = (t, a) => { const n = document.createElementNS(ns, t); Object.entries(a).forEach(([k, v]) => n.setAttribute(k, String(v))); return n; };
+  svg.appendChild(mk('rect', { x: 2.5, y: 4, width: 19, height: 16, rx: 2.5 }));
+  svg.appendChild(mk('line', { x1: 12, y1: 4, x2: 12, y2: 20 }));
+  svg.appendChild(mk('circle', { cx: 12, cy: 12, r: 3.2 }));
+  return svg;
+}
+
+function buildVerdictRingSvg(probPct, marketLabel, isPreview) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('class', 'verdict-svg');
+  svg.setAttribute('aria-hidden', 'true');
+  const mk = (t, a) => { const n = document.createElementNS(ns, t); Object.entries(a).forEach(([k, v]) => n.setAttribute(k, String(v))); return n; };
+
+  const cx = 50, cy = 50, r = 41;
+  const circ = 2 * Math.PI * r;
+  const arcColor = isPreview ? 'var(--gold)' : 'var(--pitch)';
+
+  svg.appendChild(mk('circle', { cx, cy, r, fill: 'var(--surface-2)', stroke: 'var(--track)', 'stroke-width': 6.5 }));
+  svg.appendChild(mk('circle', {
+    cx, cy, r, fill: 'none', stroke: arcColor, 'stroke-width': 6.5, 'stroke-linecap': 'round',
+    'stroke-dasharray': `${((circ * Math.max(0, Math.min(100, probPct))) / 100).toFixed(2)} ${circ.toFixed(2)}`,
+    transform: `rotate(-90 ${cx} ${cy})`,
+  }));
+
+  const t1 = mk('text', { x: cx, y: 44, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: arcColor });
+  t1.textContent = marketLabel;
+  svg.appendChild(t1);
+
+  const t2 = mk('text', { x: cx, y: 63, 'text-anchor': 'middle', 'font-size': 16.5, 'font-weight': 800, 'font-family': 'var(--font-mono)', fill: 'var(--ink)' });
+  t2.textContent = `${probPct.toFixed(1)}%`;
+  svg.appendChild(t2);
+
+  return svg;
+}
+
+function formDots(seq) {
   const zh = { W: '勝', D: '和', L: '負' };
-  return el('span', { className: 'seq-bar' }, (seq || []).map((c) => el('span', { className: `seq-box seq-${c}`, text: zh[c] || c })));
+  return el('span', { className: 'dot-seq' }, (seq || []).map((c) => el('span', { className: `f-dot f-${c}`, text: zh[c] || c })));
 }
 
 function kvTable(rows) {
@@ -73,7 +120,7 @@ function matchTable(title, formBlock, summary) {
                 el('td', { className: 'c', text: s }),
                 el('td', { text: o }),
                 el('td', { className: 'r num', text: sc }),
-                el('td', { className: 'c' }, [el('span', { className: `seq-box seq-${r}`, text: zh[r] || r })]),
+                el('td', { className: 'c' }, [el('span', { className: `f-dot f-${r}`, text: zh[r] || r })]),
               ])
             )
           : [el('tr', {}, [el('td', { colspan: '5', text: '尚無同賽事完場紀錄' })])]
@@ -104,24 +151,24 @@ function getFormSummary(pick) {
 
 function initThemeButton() {
   const saved = localStorage.getItem(THEME_KEY);
-  if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   else document.documentElement.removeAttribute('data-theme');
 
   const btn = el('button', {
     type: 'button',
     className: 'ctrl-btn',
-    text: document.documentElement.getAttribute('data-theme') === 'light' ? '深色' : '淺色',
+    text: document.documentElement.getAttribute('data-theme') === 'dark' ? '日間' : '夜場',
   });
   btn.addEventListener('click', () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    if (isLight) {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
       document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem(THEME_KEY, 'dark');
-      btn.textContent = '淺色';
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
       localStorage.setItem(THEME_KEY, 'light');
-      btn.textContent = '深色';
+      btn.textContent = '夜場';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem(THEME_KEY, 'dark');
+      btn.textContent = '日間';
     }
   });
   return btn;
@@ -162,10 +209,10 @@ function renderMasthead(container, data) {
   container.appendChild(
     el('div', { className: 'masthead-inner' }, [
       el('div', { className: 'logo-wrap' }, [
-        el('span', { className: 'logo-mark', 'aria-hidden': 'true', text: 'MOCHI' }),
+        el('span', { className: 'crest-badge' }, [buildPitchCrestSvg()]),
         el('div', { className: 'logo-text' }, [
-          el('h1', { className: 'logo-title', text: '足球研究終端' }),
-          el('div', { className: 'logo-sub', text: `${meta.periodDate || '—'} · V1 算法驗證` }),
+          el('h1', { className: 'logo-title', text: '麻糬足球' }),
+          el('div', { className: 'logo-sub', text: `${meta.periodDate || '—'} · Matchday V1` }),
         ]),
       ]),
       el('div', { className: 'head-controls' }, [covBtn, themeBtn]),
@@ -179,15 +226,15 @@ function renderStatusBar(container, data, extraError = null) {
   const meta = data.meta || {};
   const picks = data.todayPicks || [];
   const nextPeriod = (data.preview || []).map((x) => x.targetPeriodDate).filter(Boolean).sort()[0] || null;
-
   const isOffDay = picks.length === 0;
+
   const statusText = !isOffDay
     ? `今日正式鎖定 ${picks.length} 場 · 截至 ${meta.dataAsOfTaipei || '—'}`
     : `${meta.periodDate || '今日'} 八大賽事休賽 · 下期 ${nextPeriod || '待定'} 06:00 自動鎖單`;
 
   const children = [
     el('div', { className: 'status-main' }, [
-      el('span', { className: `live-dot num ${isOffDay ? 'amber' : ''}`, text: statusText }),
+      el('span', { className: `live-dot num ${isOffDay ? 'gold' : ''}`, text: statusText }),
     ]),
   ];
 
@@ -202,9 +249,9 @@ function renderStatusBar(container, data, extraError = null) {
   container.appendChild(el('div', { className: 'status-bar' }, children));
 }
 
-function buildBloombergCard(item, { isPreview = false } = {}) {
+function buildMatchdayCard(item, { isPreview = false } = {}) {
   const rank = isPreview ? item.previewRank : item.rank;
-  const code = `#${String(rank).padStart(2, '0')}`;
+  const rankStr = String(rank).padStart(2, '0');
   const vp = isPreview ? item.v1Preview : null;
   const probs = isPreview ? vp.probs : item.probs;
   const pct3 = isPreview ? vp.displayPctThreeWay : item.displayPctThreeWay;
@@ -220,114 +267,111 @@ function buildBloombergCard(item, { isPreview = false } = {}) {
   const ms = isPreview ? {} : (item.marketSummary || {});
   const edgePp = ms.primaryEdgePp;
   const hasEdge = !isPreview && typeof edgePp === 'number' && Number.isFinite(edgePp);
-  const edgeStr = hasEdge ? `去水 ${edgePp >= 0 ? '+' : ''}${edgePp.toFixed(1)}pp` : (isPreview ? '未鎖・預研試算' : '首選缺盤');
-  const cardCls = isPreview ? 'bcard is-preview' : `bcard ${!hasEdge ? '' : edgePp >= 0 ? 'edge-pos' : 'edge-neg'}`;
-  const tagCls = isPreview ? 'warn' : (!hasEdge ? 'muted' : edgePp >= 0 ? 'pos' : 'neg');
+  const pillText = hasEdge ? `去水 ${edgePp >= 0 ? '+' : ''}${edgePp.toFixed(1)}pp` : (isPreview ? '未鎖・預研試算' : '首選缺盤');
+  const pillCls = isPreview ? 'gold' : (!hasEdge ? 'muted' : edgePp >= 0 ? 'pos' : 'neg');
 
-  const cardKids = [
-    // Row 1: Rail
-    el('div', { className: 'bc-rail' }, [
-      el('div', { className: 'bc-rail-left' }, [
-        el('span', { className: 'bc-rank', text: code }),
-        el('span', { text: `${item.competitionName} · ${item.kickoffTaipei} 台北` }),
-        isPreview && item.targetPeriodDate ? el('span', { text: `· ${item.targetPeriodDate}期` }) : null,
-      ]),
-      el('span', { className: `bc-tag ${tagCls}`, text: edgeStr }),
-    ]),
+  const homeInitial = String(item.homeName || '主').slice(0, 1);
+  const awayInitial = String(item.awayName || '客').slice(0, 1);
 
-    // Row 2: Matchup + Signal
-    el('div', { className: 'bc-hero' }, [
-      el('div', {}, [
-        el('div', { className: 'bc-teams' }, [
-          `${item.homeName}`,
-          el('span', { className: 'vs', text: '對' }),
-          `${item.awayName}`,
+  const bodyKids = [
+    // Arena: Team Crests + Circular Verdict Ring
+    el('div', { className: 'mc-arena' }, [
+      el('div', { className: 'mc-matchup' }, [
+        el('div', { className: 'team-line' }, [
+          el('span', { className: 'team-crest home', 'aria-hidden': 'true', text: homeInitial }),
+          el('div', { className: 'team-txt' }, [
+            el('div', { className: 'team-zh' }, [item.homeName, el('span', { className: 'side-chip', text: '主' })]),
+            el('div', { className: 'team-en', text: item.homeEn || item.homeNameEn || '' }),
+          ]),
         ]),
-        el('div', { className: 'bc-en', text: `${item.homeEn || item.homeNameEn || ''} vs ${item.awayEn || item.awayNameEn || ''}` }),
-      ]),
-      el('div', { className: 'bc-signal' }, [
-        el('div', { className: 'bc-sig-mkt', text: `首選 ${primaryMarket}` }),
-        el('div', { className: 'bc-sig-prob', text: fmtPct(primaryProb, 1) }),
-      ]),
-    ]),
-
-    // Row 3: Compact 1X2 Stacked Bar
-    el('div', { className: 'bc-1x2' }, [
-      el('div', { className: 'bc-1x2-meta' }, [
-        el('div', { className: 'bc-1x2-legend' }, [
-          el('span', { className: 'dot-h', text: `主 ${pct3.home}%` }),
-          el('span', { className: 'dot-d', text: `和 ${pct3.draw}%` }),
-          el('span', { className: 'dot-a', text: `客 ${pct3.away}%` }),
+        el('div', { className: 'team-line' }, [
+          el('span', { className: 'team-crest away', 'aria-hidden': 'true', text: awayInitial }),
+          el('div', { className: 'team-txt' }, [
+            el('div', { className: 'team-zh' }, [item.awayName, el('span', { className: 'side-chip', text: '客' })]),
+            el('div', { className: 'team-en', text: item.awayEn || item.awayNameEn || '' }),
+          ]),
         ]),
-        el('span', { text: `三向最高：${threeWayTop}` }),
       ]),
-      el('div', { className: 'bc-stack-track', 'aria-hidden': 'true' }, [
-        el('div', { className: 'bc-seg-h', style: `width:${pct3.home}%;` }),
-        el('div', { className: 'bc-seg-d', style: `width:${pct3.draw}%;` }),
-        el('div', { className: 'bc-seg-a', style: `width:${pct3.away}%;` }),
+      el('div', { className: 'verdict-ring-wrap' }, [
+        buildVerdictRingSvg(primaryProb * 100, primaryMarket, isPreview),
       ]),
     ]),
 
-    // Row 4: 4-Column Quant Metrics Matrix
-    el('div', { className: 'bc-matrix' }, [
-      el('div', { className: 'bc-cell' }, [
-        el('span', { className: 'bc-cell-lbl', text: '大 2.5 / 小 2.5' }),
-        el('span', { className: 'bc-cell-val', text: `${(probs.over25 * 100).toFixed(1)}/${(probs.under25 * 100).toFixed(1)}%` }),
+    // 1X2 Pill Distribution Bar
+    el('div', { className: 'mc-1x2' }, [
+      el('div', { className: 'mc-1x2-row' }, [
+        el('div', { className: 'mc-1x2-vals' }, [
+          el('span', { className: 'v-h', text: `主勝 ${pct3.home}%` }),
+          el('span', { className: 'v-d', text: `和局 ${pct3.draw}%` }),
+          el('span', { className: 'v-a', text: `客勝 ${pct3.away}%` }),
+        ]),
+        el('span', { className: 'mc-1x2-top', text: `三向：${threeWayTop}` }),
       ]),
-      el('div', { className: 'bc-cell' }, [
-        el('span', { className: 'bc-cell-lbl', text: '角球 (10–90%)' }),
-        el('span', { className: 'bc-cell-val', text: `${fmtNum(corners.mean, 1)} (${corners.rangeText})` }),
+      el('div', { className: 'pill-track', 'aria-hidden': 'true' }, [
+        el('div', { className: 'seg-h', style: `width:${pct3.home}%;` }),
+        el('div', { className: 'seg-d', style: `width:${pct3.draw}%;` }),
+        el('div', { className: 'seg-a', style: `width:${pct3.away}%;` }),
       ]),
-      el('div', { className: 'bc-cell' }, [
-        el('span', { className: 'bc-cell-lbl', text: '進球均值 λ主/λ客' }),
-        el('span', { className: 'bc-cell-val', text: `${fmtNum(lambdas.home, 2)} / ${fmtNum(lambdas.away, 2)}` }),
+    ]),
+
+    // 3 Spacious Rounded Football Stat Cards (zero truncation!)
+    el('div', { className: 'mc-pills' }, [
+      el('div', { className: 'stat-card' }, [
+        el('span', { className: 'stat-lbl', text: '大小 2.5' }),
+        el('span', { className: 'stat-val', text: `${(probs.over25 * 100).toFixed(1)} / ${(probs.under25 * 100).toFixed(1)}%` }),
+        el('span', { className: 'stat-sub', text: '大球 / 小球' }),
       ]),
-      el('div', { className: 'bc-cell' }, [
-        el('span', { className: 'bc-cell-lbl', text: '最可能比分' }),
-        el('span', { className: 'bc-cell-val', text: modeScore }),
+      el('div', { className: 'stat-card' }, [
+        el('span', { className: 'stat-lbl', text: '角球預測' }),
+        el('span', { className: 'stat-val', text: `${fmtNum(corners.mean, 1)} 顆` }),
+        el('span', { className: 'stat-sub', text: `區間 ${corners.rangeText}` }),
+      ]),
+      el('div', { className: 'stat-card' }, [
+        el('span', { className: 'stat-lbl', text: '進球 λ · 眾數' }),
+        el('span', { className: 'stat-val', text: `${fmtNum(lambdas.home, 2)} : ${fmtNum(lambdas.away, 2)}` }),
+        el('span', { className: 'stat-sub', text: `最可能 ${modeScore}` }),
       ]),
     ]),
   ];
 
-  // Row 5: Last 5 Form (Home vs Away)
+  // Last 5 Form (circular dots)
   if (fs?.home && fs?.away) {
-    cardKids.push(
-      el('div', { className: 'bc-forms' }, [
-        el('div', { className: 'bc-form-cell' }, [
-          el('div', { className: 'bc-form-top' }, [
-            el('span', { className: 'bc-form-name', text: `主 · ${item.homeName}` }),
-            el('span', { className: 'bc-form-stat', text: fs.home.wdlText }),
+    bodyKids.push(
+      el('div', { className: 'mc-forms' }, [
+        el('div', { className: 'form-pill' }, [
+          el('div', { className: 'fp-head' }, [
+            el('span', { className: 'fp-team', text: `主 · ${item.homeName}` }),
+            el('span', { className: 'fp-wdl', text: fs.home.wdlText }),
           ]),
-          el('div', { className: 'bc-form-bot' }, [
-            el('span', { className: 'bc-form-goals', text: `近${fs.home.sampleCount}場 進${fs.home.gf}失${fs.home.ga}` }),
-            seqChips(fs.home.wdlSeq),
+          el('div', { className: 'fp-bot' }, [
+            el('span', { className: 'fp-goals', text: `近${fs.home.sampleCount}場 進${fs.home.gf}失${fs.home.ga}` }),
+            formDots(fs.home.wdlSeq),
           ]),
         ]),
-        el('div', { className: 'bc-form-cell' }, [
-          el('div', { className: 'bc-form-top' }, [
-            el('span', { className: 'bc-form-name', text: `客 · ${item.awayName}` }),
-            el('span', { className: 'bc-form-stat', text: fs.away.wdlText }),
+        el('div', { className: 'form-pill' }, [
+          el('div', { className: 'fp-head' }, [
+            el('span', { className: 'fp-team', text: `客 · ${item.awayName}` }),
+            el('span', { className: 'fp-wdl', text: fs.away.wdlText }),
           ]),
-          el('div', { className: 'bc-form-bot' }, [
-            el('span', { className: 'bc-form-goals', text: `近${fs.away.sampleCount}場 進${fs.away.gf}失${fs.away.ga}` }),
-            seqChips(fs.away.wdlSeq),
+          el('div', { className: 'fp-bot' }, [
+            el('span', { className: 'fp-goals', text: `近${fs.away.sampleCount}場 進${fs.away.gf}失${fs.away.ga}` }),
+            formDots(fs.away.wdlSeq),
           ]),
         ]),
       ])
     );
   }
 
-  // Row 6: Algorithm sample provenance
   if (Array.isArray(stats) && stats.length === 6) {
-    cardKids.push(
-      el('div', { className: 'bc-proof' }, [
-        el('span', { text: `V1 樣本驗證：主場 ${stats[0]} 場 (${stats[1]}:${stats[2]}) · 客場 ${stats[3]} 場 (${stats[4]}:${stats[5]})` }),
-        el('span', { text: isPreview ? '主客 ≥5 場通過 · 未鎖' : (item.lineupStatus || '先發未公布') }),
+    bodyKids.push(
+      el('div', { className: 'mc-proof' }, [
+        el('span', { text: `V1 驗證 · 主${stats[0]}場(${stats[1]}:${stats[2]}) 客${stats[3]}場(${stats[4]}:${stats[5]})` }),
+        el('span', { text: isPreview ? '主客 ≥5 場通過' : (item.lineupStatus || '先發未公布') }),
       ])
     );
   }
 
-  // On-demand 4-Tab Inspector (for locked official cards with full odds/sources)
+  // 4-Pill Inspector for official locked picks
   if (!isPreview) {
     const inM = item.details?.inModel || {};
     const ref = item.details?.referenceOnly || {};
@@ -340,7 +384,7 @@ function buildBloombergCard(item, { isPreview = false } = {}) {
           ['盤口業者', ms.bookmaker ? `${ms.bookmaker}（${ms.quotedAtNote}）` : '首選缺盤'],
           ['1X2 十進位', ms.threeWayOdds ? ms.threeWayOdds.map((x) => x.toFixed(2)).join(' / ') : '無'],
           ['大 2.5 / 小 2.5', ms.ou25Odds ? ms.ou25Odds.map((x) => x.toFixed(2)).join(' / ') : '無'],
-          ['首選去水 / 差值', fairPct != null ? `${fairPct.toFixed(2)}% / ${edgeStr}（非獲利率）` : '首選缺盤'],
+          ['首選去水 / 差值', fairPct != null ? `${fairPct.toFixed(2)}% / ${pillText}（非獲利率）` : '首選缺盤'],
           ['三向市場對照', ms.threeWayDivergence ? (ms.threeWayDivergence.divergent ? `分歧（模型${ms.threeWayDivergence.modelTop} vs 市場${ms.threeWayDivergence.marketTop}）` : `一致（${ms.threeWayDivergence.modelTop}）`) : '無完整三向盤'],
         ]),
       ],
@@ -379,7 +423,7 @@ function buildBloombergCard(item, { isPreview = false } = {}) {
       ['form', '近5明細', '逐場'],
       ['v1', '來源與V1', '驗證'],
     ];
-    cardKids.push(
+    bodyKids.push(
       el(
         'div',
         { className: 'inspector-bar' },
@@ -409,7 +453,17 @@ function buildBloombergCard(item, { isPreview = false } = {}) {
     );
   }
 
-  return el('article', { id: `qcard-${rank}`, className: cardCls }, cardKids);
+  return el('article', { id: `qcard-${rank}`, className: 'mcard' }, [
+    el('div', { className: 'mc-top' }, [
+      el('div', { className: 'mc-meta' }, [
+        el('span', { className: 'mc-rank', text: rankStr }),
+        el('span', { className: 'num', text: `${item.competitionName} · ${item.kickoffTaipei} 台北` }),
+        isPreview && item.targetPeriodDate ? el('span', { className: 'num', style: 'color:var(--ink-3);', text: `· ${item.targetPeriodDate.slice(5).replace('-', '/')}期` }) : null,
+      ]),
+      el('span', { className: `mc-pill ${pillCls}`, text: pillText }),
+    ]),
+    el('div', { className: 'mc-body' }, bodyKids),
+  ]);
 }
 
 function renderTopFiveSection(container, data) {
@@ -427,11 +481,10 @@ function renderTopFiveSection(container, data) {
         el('span', { className: 'sec-sub', text: '不足 5 場按實數' }),
       ])
     );
-    for (const p of picks) container.appendChild(buildBloombergCard(p, { isPreview: false }));
+    for (const p of picks) container.appendChild(buildMatchdayCard(p, { isPreview: false }));
     return;
   }
 
-  // 休賽日時直接呈現下一輪通過 V1 算法驗證的前 5 預研（絕不湊數、標明未鎖）
   if (validatedPreviews.length > 0) {
     container.appendChild(
       el('div', { className: 'sec-head' }, [
@@ -442,7 +495,7 @@ function renderTopFiveSection(container, data) {
         el('span', { className: 'sec-sub', text: '依算法機率排序' }),
       ])
     );
-    for (const pv of validatedPreviews) container.appendChild(buildBloombergCard(pv, { isPreview: true }));
+    for (const pv of validatedPreviews) container.appendChild(buildMatchdayCard(pv, { isPreview: true }));
     return;
   }
 
@@ -477,7 +530,7 @@ function renderReviewWall(container, data) {
   const kpiGrid = el('div', { className: 'rw-kpi-grid' }, [
     el('div', { className: 'rw-kpi-tile' }, [
       el('span', { className: 'rw-kpi-lbl', text: '累計' }),
-      el('span', { className: 'rw-kpi-val teal', text: `${s.hits}/${s.decided} 中` }),
+      el('span', { className: 'rw-kpi-val pitch', text: `${s.hits}/${s.decided} 中` }),
       el('span', { className: 'rw-kpi-sub', text: '已結算首選' }),
     ]),
     el('div', { className: 'rw-kpi-tile' }, [
@@ -492,7 +545,7 @@ function renderReviewWall(container, data) {
     ]),
     el('div', { className: 'rw-kpi-tile' }, [
       el('span', { className: 'rw-kpi-lbl', text: '待結算' }),
-      el('span', { className: 'rw-kpi-val amber', text: `${s.pendingBatches} 批` }),
+      el('span', { className: 'rw-kpi-val gold', text: `${s.pendingBatches} 批` }),
       el('span', { className: 'rw-kpi-sub', text: `${s.pendingMatches} 場` }),
     ]),
   ]);
@@ -566,7 +619,6 @@ function renderFooter(container, meta) {
 }
 
 function renderAllSections({ headerEl, summaryEl, reviewWallEl, cardsEl, previewEl, footerEl }, data, extraError = null) {
-  // 簡潔結構：狀態條 → 信心首選 5（只列通過 V1 驗證之最多 5 場）→ 檢討牆（展開）；清空多餘區塊
   clearNode(previewEl);
   const desk = summaryEl?.parentElement;
   if (desk && cardsEl && reviewWallEl) {
