@@ -331,25 +331,65 @@ html[data-theme="dark"] .crest-badge { color: #0B1218; }
   gap: 12px;
 }
 
-/* 對陣焦點區：左側雙隊徽章對陣 ＋ 右側原創圓環首選機率 */
-.mc-arena {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 92px;
+/* 顯眼信心首選橫幅（一眼看清到底選哪個玩法：大2.5 / 小2.5 / 主勝 / 和局 / 客勝） */
+.mc-verdict {
+  display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--pitch-soft);
+  border: 1px solid var(--pitch-border);
 }
-.mc-matchup { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.mc-verdict.is-preview {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+.mc-verdict-left { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mc-verdict-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--pitch);
+  letter-spacing: 0.02em;
+}
+.mc-verdict.is-preview .mc-verdict-kicker { color: var(--gold); }
+.mc-verdict-pick {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.mc-verdict-prob {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: var(--pitch);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.mc-verdict.is-preview .mc-verdict-prob { color: var(--gold); }
+
+/* 雙隊對陣列（緊湊清晰） */
+.mc-matchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
 .team-line {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   min-width: 0;
 }
+.team-line.away { flex-direction: row-reverse; text-align: right; }
 .team-crest {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -360,33 +400,29 @@ html[data-theme="dark"] .crest-badge { color: #0B1218; }
 .team-crest.away { background: var(--pitch-soft); color: var(--pitch); border: 1px solid var(--pitch-border); }
 .team-txt { min-width: 0; }
 .team-zh {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 800;
   color: var(--ink);
   line-height: 1.2;
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  flex-wrap: wrap;
 }
-.side-chip { font-size: 0.66rem; font-weight: 700; color: var(--ink-3); }
 .team-en {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--ink-3);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* 原創圓環機率徽章 */
-.verdict-ring-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+.vs-pill {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 7px;
+  flex-shrink: 0;
 }
-.verdict-svg { width: 88px; height: 88px; display: block; }
 
 /* 勝和負平滑膠囊分佈條 */
 .mc-1x2 { display: flex; flex-direction: column; gap: 5px; }
