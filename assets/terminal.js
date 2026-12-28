@@ -455,13 +455,13 @@ function renderReviewWall(container, data) {
   };
 
   const s = wall.summary;
-  const cue = el('span', { className: 'rw-cue', text: '展開 ▾' });
-  const headBtn = el('button', { id: 'rw-main-toggle', type: 'button', className: 'rw-head', 'aria-expanded': 'false', 'aria-controls': 'rw-main-body' }, [
+  const cue = el('span', { className: 'rw-cue', text: '收合 ▴' });
+  const headBtn = el('button', { id: 'rw-main-toggle', type: 'button', className: 'rw-head', 'aria-expanded': 'true', 'aria-controls': 'rw-main-body' }, [
     el('span', { className: 'rw-head-left' }, [
       el('span', { className: 'rw-title', text: '檢討牆' }),
       el('span', {
         className: 'rw-scope-tag',
-        text: s.decided > 0 ? `已判 ${s.decided} 中 ${s.hits} · 待結算 ${s.pendingMatches}` : `待結算 ${s.pendingMatches} 場 · 公開近批`,
+        text: s.decided > 0 ? `已判 ${s.decided} 中 ${s.hits}（${s.hitRateText}）${s.pendingMatches > 0 ? ` · 待${s.pendingMatches}` : ''}` : `待結算 ${s.pendingMatches} 場 · 公開近批`,
       }),
     ]),
     cue,
@@ -491,9 +491,11 @@ function renderReviewWall(container, data) {
   ]);
 
   const dateList = el('div', { className: 'rw-date-list' });
-  for (const batch of wall.batches || []) {
-    const bCue = el('span', { className: 'rw-date-cue', text: '展開 ▾' });
-    const bBody = el('div', { className: 'rw-batch-body', hidden: true });
+  const batches = wall.batches || [];
+  batches.forEach((batch, batchIdx) => {
+    const defaultOpenBatch = batchIdx === 0;
+    const bCue = el('span', { className: 'rw-date-cue', text: defaultOpenBatch ? '收合 ▴' : '展開 ▾' });
+    const bBody = el('div', { className: 'rw-batch-body', hidden: !defaultOpenBatch });
 
     for (const item of batch.items || []) {
       const mDetail = el('div', { className: 'rw-match-detail', hidden: true }, [
@@ -507,10 +509,11 @@ function renderReviewWall(container, data) {
       ]);
 
       const pillCls = item.resultBadge === '命中' ? 'hit' : item.resultBadge === '失誤' ? 'miss' : 'wait';
+      const inlineScore = item.scoreText && !String(item.scoreText).includes('待完場') ? ` · 比分 ${item.scoreText}` : '';
       const mBtn = el('button', { type: 'button', className: 'rw-match-btn', 'aria-expanded': 'false' }, [
         el('div', { className: 'rw-match-left' }, [
           el('div', { className: 'rw-match-name', text: `#${item.rank} ${item.homeName} 對 ${item.awayName}` }),
-          el('div', { className: 'rw-match-sub', text: `${item.competitionName} · 原選 ${item.primaryMarket} (${fmtPct(item.primaryProb, 1)})` }),
+          el('div', { className: 'rw-match-sub', text: `${item.competitionName} · 原選 ${item.primaryMarket} (${fmtPct(item.primaryProb, 1)})${inlineScore}` }),
         ]),
         el('span', { className: `rw-res-pill ${pillCls}`, text: `${item.resultBadge} ▾` }),
       ]);
@@ -522,7 +525,7 @@ function renderReviewWall(container, data) {
       bBody.appendChild(el('div', { className: 'rw-match-card' }, [mBtn, mDetail]));
     }
 
-    const dBtn = el('button', { type: 'button', className: 'rw-date-btn', 'aria-expanded': 'false' }, [
+    const dBtn = el('button', { type: 'button', className: 'rw-date-btn', 'aria-expanded': String(defaultOpenBatch) }, [
       el('span', { className: 'rw-date-str', text: batch.periodDate }),
       el('span', { className: 'rw-date-right' }, [
         el('span', { className: `rw-batch-badge ${batch.statusType}`, text: batch.badgeText }),
@@ -537,11 +540,11 @@ function renderReviewWall(container, data) {
     });
 
     dateList.appendChild(el('div', { className: 'rw-date-item' }, [dBtn, bBody]));
-  }
+  });
 
-  const body = el('div', { id: 'rw-main-body', className: 'rw-body', hidden: true }, [
+  const body = el('div', { id: 'rw-main-body', className: 'rw-body', hidden: false }, [
     kpiGrid,
-    el('div', { className: 'rw-helper', text: '點日期展開該批 · 點每場查看 90 分鐘檢討（公開站僅列當期與最近結算批，完整跨期台帳保留於私有研究端）' }),
+    el('div', { className: 'rw-helper', text: '點每場可展開完整 90 分鐘檢討與來源證據（公開站僅列當期與最近結算批，完整跨期台帳保留於私有研究端）' }),
     dateList,
   ]);
 
@@ -555,38 +558,101 @@ function renderReviewWall(container, data) {
   container.appendChild(el('div', { className: 'review-wall' }, [headBtn, body]));
 }
 
-function renderPreview(container, previewList) {
+function renderPreview(container, previewList, { isOffDay = false } = {}) {
   clearNode(container);
-  const count = (previewList || []).length;
-  const cue = el('span', { className: 'num', style: 'font-size:0.75rem;color:var(--brand);font-weight:700;', text: '展開 ▾' });
-  const btn = el('button', { type: 'button', className: 'preview-trigger', 'aria-expanded': 'false', 'aria-controls': 'preview-drawer' }, [
-    el('span', { style: 'font-weight:700;font-size:0.84rem;' }, [
-      `下一輪預研（${count} 場）`,
+  const list = previewList || [];
+  const count = list.length;
+  const v1Count = list.filter((x) => Boolean(x.v1Preview)).length;
+  const nextPeriod = list.map((x) => x.targetPeriodDate).filter(Boolean).sort()[0] || null;
+
+  const cue = el('span', { className: 'num', style: 'font-size:0.75rem;color:var(--brand);font-weight:700;', text: '收合 ▴' });
+  const btn = el('button', { type: 'button', className: 'preview-trigger', 'aria-expanded': 'true', 'aria-controls': 'preview-drawer' }, [
+    el('span', { style: 'font-weight:800;font-size:0.88rem;' }, [
+      v1Count > 0 ? `下一輪自動預研 · 前 ${Math.min(5, v1Count)} 暫排（共 ${count} 場）` : `下一輪預研（${count} 場）`,
       el('span', { style: 'margin-left:6px;font-size:0.72rem;color:var(--amber);font-weight:700;', text: '未鎖，不計績效' }),
     ]),
     cue,
   ]);
-  const drawer = el('div', { id: 'preview-drawer', hidden: true });
+
+  const drawer = el('div', { id: 'preview-drawer', hidden: false });
   if (count === 0) {
     drawer.appendChild(el('div', { style: 'padding:10px 12px;border-top:1px solid var(--border);font-size:0.78rem;color:var(--ink-2);', text: '目前無已核實之下一輪賽程（休賽或待官方公告）。' }));
   } else {
     drawer.appendChild(
+      el('div', {
+        className: 'preview-substrip',
+        text: isOffDay && nextPeriod
+          ? `今日八大賽事休賽，系統已自動搶先試算下一輪（最近開打期別 ${nextPeriod} 將於當日台北 06:00 自動正式鎖單）。`
+          : `以下為下一輪 V1 自動試算暫排（僅供預研，未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。`,
+      })
+    );
+
+    drawer.appendChild(
       el(
         'div',
         { className: 'preview-grid' },
-        previewList.map((item) =>
-          el('div', { className: 'preview-tile' }, [
-            el('div', { style: 'display:flex;justify-content:space-between;font-size:0.72rem;color:var(--ink-3);margin-bottom:2px;' }, [
-              el('span', { className: 'num', text: `${item.competitionName} · ${item.kickoffTaipei} 台北` }),
-              el('span', { style: 'color:var(--amber);font-weight:700;', text: '未鎖' }),
+        list.map((item) => {
+          const vp = item.v1Preview;
+          const isTop5 = item.previewRank != null && item.previewRank <= 5;
+          const rf = item.recentFormSummary;
+
+          const kids = [
+            el('div', { className: 'pv-head' }, [
+              el('div', { className: 'pv-kicker' }, [
+                item.previewRank != null ? el('span', { className: 'pv-rank', text: `#${String(item.previewRank).padStart(2, '0')}` }) : null,
+                el('span', { text: `${item.competitionName} · ${item.kickoffTaipei} 台北` }),
+                item.targetPeriodDate ? el('span', { text: `· ${item.targetPeriodDate}期` }) : null,
+              ]),
+              vp
+                ? el('span', { className: 'pv-pick-pill', text: `${vp.primaryMarket} · ${fmtPct(vp.primaryProb, 1)}` })
+                : el('span', { style: 'color:var(--amber);font-weight:700;font-size:0.72rem;', text: '待補樣本' }),
             ]),
-            el('div', { style: 'font-weight:800;margin-bottom:2px;', text: `${item.homeName} 對 ${item.awayName}` }),
-            el('div', { className: 'num', style: 'display:flex;justify-content:space-between;font-size:0.73rem;color:var(--ink-2);' }, [
-              el('span', { text: `主 ${item.homeRecord || '待核'}` }),
-              el('span', { text: `客 ${item.awayRecord || '待核'}` }),
-            ]),
-          ])
-        )
+            el('div', { className: 'pv-teams', text: `${item.homeName}（主）對 ${item.awayName}（客）` }),
+          ];
+
+          if (vp) {
+            kids.push(
+              el('div', { className: 'pv-metrics' }, [
+                el('div', { className: 'pv-metric-box' }, [
+                  el('div', { className: 'pv-metric-lbl', text: '主 / 和 / 客' }),
+                  el('div', { className: 'pv-metric-val', text: `${vp.displayPctThreeWay.home}/${vp.displayPctThreeWay.draw}/${vp.displayPctThreeWay.away}%` }),
+                ]),
+                el('div', { className: 'pv-metric-box' }, [
+                  el('div', { className: 'pv-metric-lbl', text: '大 2.5 / 小 2.5' }),
+                  el('div', { className: 'pv-metric-val', text: `${fmtPct(vp.probs.over25, 1)} / ${fmtPct(vp.probs.under25, 1)}` }),
+                ]),
+                el('div', { className: 'pv-metric-box' }, [
+                  el('div', { className: 'pv-metric-lbl', text: '角球（10–90%）' }),
+                  el('div', { className: 'pv-metric-val', text: `${fmtNum(vp.corners.mean, 1)} (${vp.corners.rangeText})` }),
+                ]),
+              ])
+            );
+          }
+
+          if (rf?.home && rf?.away) {
+            kids.push(
+              el('div', { className: 'pv-forms' }, [
+                el('div', { className: 'pv-form-line' }, [
+                  el('span', { text: `主近5 ${rf.home.wdlText}` }),
+                  el('span', { text: `進${rf.home.gf}失${rf.home.ga}` }),
+                ]),
+                el('div', { className: 'pv-form-line' }, [
+                  el('span', { text: `客近5 ${rf.away.wdlText}` }),
+                  el('span', { text: `進${rf.away.gf}失${rf.away.ga}` }),
+                ]),
+              ])
+            );
+          } else {
+            kids.push(
+              el('div', { className: 'num', style: 'display:flex;justify-content:space-between;font-size:0.73rem;color:var(--ink-2);' }, [
+                el('span', { text: `主 ${item.homeRecord || '待核'}` }),
+                el('span', { text: `客 ${item.awayRecord || '待核'}` }),
+              ])
+            );
+          }
+
+          return el('div', { className: `preview-tile ${isTop5 ? 'top5' : ''}` }, kids);
+        })
       )
     );
   }
@@ -601,21 +667,45 @@ function renderPreview(container, previewList) {
 
 function renderFooter(container, meta) {
   clearNode(container);
-  container.textContent = `${meta.editionId || '—'} · #${meta.snapshotShortHash || '—'} · ${meta.modelVersion || 'V1'} · Asia/Taipei 24h · 公開頁不含私人跨期台帳`;
+  container.textContent = `${meta.editionId || '—'} · #${meta.snapshotShortHash || '—'} · ${meta.modelVersion || 'V1'} · Asia/Taipei 24h · 每日 06:00 自動更新 · 公開頁不含私人跨期台帳`;
+}
+
+function renderAllSections({ headerEl, summaryEl, reviewWallEl, cardsEl, previewEl, footerEl }, data, extraError = null) {
+  const isOffDay = (data.todayPicks || []).length === 0;
+  // 休賽日自動將「下一輪 V1 預研」置於檢討牆之前，打開首屏即見有效資訊；開賽日則以今日鎖單卡優先
+  const desk = summaryEl?.parentElement;
+  if (desk && reviewWallEl && cardsEl && previewEl) {
+    if (isOffDay) {
+      desk.insertBefore(previewEl, reviewWallEl);
+      desk.insertBefore(cardsEl, footerEl);
+    } else {
+      desk.insertBefore(cardsEl, reviewWallEl);
+      desk.insertBefore(previewEl, footerEl);
+    }
+  }
+
+  renderMasthead(headerEl, data);
+  renderIndexBoard(summaryEl, data, extraError);
+  renderReviewWall(reviewWallEl, data);
+  renderQuantCards(cardsEl, data);
+  renderPreview(previewEl, data.preview || [], { isOffDay });
+  renderFooter(footerEl, data.meta || {});
 }
 
 export async function mountMochiTerminal() {
-  const headerEl = document.getElementById('edition-header');
-  const summaryEl = document.getElementById('summary-root');
-  const reviewWallEl = document.getElementById('review-wall-root');
-  const cardsEl = document.getElementById('cards-root');
-  const previewEl = document.getElementById('preview-root');
-  const footerEl = document.getElementById('terminal-footer');
+  const els = {
+    headerEl: document.getElementById('edition-header'),
+    summaryEl: document.getElementById('summary-root'),
+    reviewWallEl: document.getElementById('review-wall-root'),
+    cardsEl: document.getElementById('cards-root'),
+    previewEl: document.getElementById('preview-root'),
+    footerEl: document.getElementById('terminal-footer'),
+  };
 
   document.getElementById('fab-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  clearNode(summaryEl);
-  summaryEl.appendChild(el('div', { className: 'index-board', style: 'padding:12px;', text: '正在載入最新公開鎖單快照…' }));
+  clearNode(els.summaryEl);
+  els.summaryEl.appendChild(el('div', { className: 'index-board', style: 'padding:12px;', text: '正在載入最新公開鎖單快照…' }));
 
   try {
     const mfResp = await fetch(`data/manifest.json?ts=${Date.now()}`, { cache: 'no-store' });
@@ -627,26 +717,16 @@ export async function mountMochiTerminal() {
 
     try { sessionStorage.setItem(LAST_HEALTHY_KEY, JSON.stringify(data)); } catch { /* ignore */ }
 
-    renderMasthead(headerEl, data);
-    renderIndexBoard(summaryEl, data);
-    renderReviewWall(reviewWallEl, data);
-    renderQuantCards(cardsEl, data);
-    renderPreview(previewEl, data.preview || []);
-    renderFooter(footerEl, data.meta || {});
+    renderAllSections(els, data);
   } catch (err) {
     let fallback = null;
     try { const s = sessionStorage.getItem(LAST_HEALTHY_KEY); if (s) fallback = JSON.parse(s); } catch { fallback = null; }
     if (fallback) {
-      renderMasthead(headerEl, fallback);
-      renderIndexBoard(summaryEl, fallback, err.message);
-      renderReviewWall(reviewWallEl, fallback);
-      renderQuantCards(cardsEl, fallback);
-      renderPreview(previewEl, fallback.preview || []);
-      renderFooter(footerEl, fallback.meta || {});
+      renderAllSections(els, fallback, err.message);
     } else {
-      renderMasthead(headerEl, { meta: { periodDate: '讀取失敗' }, todayPicks: [] });
-      clearNode(summaryEl);
-      summaryEl.appendChild(el('div', { className: 'index-board' }, [
+      renderMasthead(els.headerEl, { meta: { periodDate: '讀取失敗' }, todayPicks: [] });
+      clearNode(els.summaryEl);
+      els.summaryEl.appendChild(el('div', { className: 'index-board' }, [
         el('div', { className: 'err-strip', role: 'alert', text: `無法載入公開資料（${err.message}）；系統絕不將讀取錯誤誤報為「今日無場」。` }),
       ]));
     }
