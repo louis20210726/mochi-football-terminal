@@ -3,9 +3,9 @@
   "editionId": "2026-12-31:morning",
   "periodDate": "2026-12-31",
   "snapshotHash": "fba011312cd68f7aa73be487f9f7e23f3411d230cf9bee8157078bf066d2116f",
-  "assetPath": "data/editions/2026-12-31_morning-87fd1b20c5.json",
-  "assetSha256": "87fd1b20c534a0a524c212b4343df1d1741663f7dc52f696c82486f43edd25e4",
-  "publishedAtUtc": "2026-12-31T01:41:16.372Z",
-  "publishedAtTaipei": "2026-12-31 09:41",
+  "assetPath": "data/editions/2026-12-31_morning-dc40bcc34a.json",
+  "assetSha256": "dc40bcc34a1f0ef7f3109648c0ccb37f0b582beb1757b520626d6a3ad9b22fe3",
+  "publishedAtUtc": "2026-12-31T02:07:19.516Z",
+  "publishedAtTaipei": "2026-12-31 10:07",
   "publicState": "empty"
 }

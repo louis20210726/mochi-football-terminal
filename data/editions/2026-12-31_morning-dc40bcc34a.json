@@ -12,8 +12,8 @@
     "lockStatusLabel": "賽前已鎖定",
     "lockedAtUtc": "2026-12-31T01:41:16.264Z",
     "lockedAtTaipei": "2026-12-31 09:41",
-    "publishedAtUtc": "2026-12-31T01:41:16.372Z",
-    "publishedAtTaipei": "2026-12-31 09:41",
+    "publishedAtUtc": "2026-12-31T02:07:19.516Z",
+    "publishedAtTaipei": "2026-12-31 10:07",
     "dataAsOfTaipei": "2026-12-31 09:41",
     "snapshotHash": "fba011312cd68f7aa73be487f9f7e23f3411d230cf9bee8157078bf066d2116f",
     "snapshotShortHash": "fba011312cd6",
@@ -366,7 +366,7 @@
       "previewRank": 1,
       "kickoffTaipei": "01/02 20:30",
       "kickoffUtc": "2027-01-02T12:30:00.000Z",
-      "dataCutoffTaipei": "2026-12-30 10:23",
+      "dataCutoffTaipei": "2026-12-31 10:07",
       "homeName": "布萊頓",
       "awayName": "曼聯",
       "homeEn": "Brighton & Hove Albion",
@@ -375,7 +375,7 @@
       "badge": "未鎖，不計績效",
       "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
       "homeRecord": "10-4-4",
-      "awayRecord": "3-5-9",
+      "awayRecord": "4-5-9",
       "lineupGap": "官方先發未公布",
       "v1Preview": {
         "primaryMarket": "主勝",
@@ -439,24 +439,24 @@
         },
         "away": {
           "sampleCount": 5,
-          "wins": 2,
+          "wins": 3,
           "draws": 0,
-          "losses": 3,
-          "gf": 9,
-          "ga": 8,
-          "gd": 1,
+          "losses": 2,
+          "gf": 10,
+          "ga": 6,
+          "gd": 4,
           "wdlSeq": [
-            "L",
             "W",
             "L",
             "L",
+            "W",
             "W"
           ],
-          "wdlText": "2勝0和3負",
-          "goalsText": "進9 失8",
+          "wdlText": "3勝0和2負",
+          "goalsText": "進10 失6",
           "season": [
-            17,
-            23,
+            18,
+            25,
             35
           ]
         }
@@ -472,7 +472,7 @@
       "previewRank": 2,
       "kickoffTaipei": "01/02 23:15",
       "kickoffUtc": "2027-01-02T15:15:00.000Z",
-      "dataCutoffTaipei": "2026-12-30 10:23",
+      "dataCutoffTaipei": "2026-12-31 10:07",
       "homeName": "萊萬特",
       "awayName": "瓦倫西亞",
       "homeEn": "Levante",
@@ -578,7 +578,7 @@
       "previewRank": 3,
       "kickoffTaipei": "01/02 23:00",
       "kickoffUtc": "2027-01-02T15:00:00.000Z",
-      "dataCutoffTaipei": "2026-12-30 10:23",
+      "dataCutoffTaipei": "2026-12-31 10:07",
       "homeName": "諾丁漢森林",
       "awayName": "富勒姆",
       "homeEn": "Nottingham Forest",
@@ -586,8 +586,8 @@
       "venueName": "The City Ground",
       "badge": "未鎖，不計績效",
       "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "4-6-7",
-      "awayRecord": "2-7-8",
+      "homeRecord": "4-7-7",
+      "awayRecord": "2-7-9",
       "lineupGap": "官方先發未公布",
       "v1Preview": {
         "primaryMarket": "小 2.5",
@@ -631,45 +631,45 @@
           "wins": 1,
           "draws": 3,
           "losses": 1,
-          "gf": 5,
-          "ga": 6,
+          "gf": 6,
+          "ga": 7,
           "gd": -1,
           "wdlSeq": [
             "D",
             "D",
-            "D",
             "W",
-            "L"
+            "L",
+            "D"
           ],
           "wdlText": "1勝3和1負",
-          "goalsText": "進5 失6",
+          "goalsText": "進6 失7",
           "season": [
-            17,
-            17,
-            23
+            18,
+            19,
+            25
           ]
         },
         "away": {
           "sampleCount": 5,
           "wins": 0,
-          "draws": 2,
-          "losses": 3,
+          "draws": 1,
+          "losses": 4,
           "gf": 3,
-          "ga": 12,
-          "gd": -9,
+          "ga": 13,
+          "gd": -10,
           "wdlSeq": [
             "D",
-            "D",
+            "L",
             "L",
             "L",
             "L"
           ],
-          "wdlText": "0勝2和3負",
-          "goalsText": "進3 失12",
+          "wdlText": "0勝1和4負",
+          "goalsText": "進3 失13",
           "season": [
-            17,
-            15,
-            27
+            18,
+            16,
+            29
           ]
         }
       },
@@ -684,7 +684,7 @@
       "previewRank": 4,
       "kickoffTaipei": "01/02 23:00",
       "kickoffUtc": "2027-01-02T15:00:00.000Z",
-      "dataCutoffTaipei": "2026-12-30 10:23",
+      "dataCutoffTaipei": "2026-12-31 10:07",
       "homeName": "兵工廠",
       "awayName": "伊普斯維奇",
       "homeEn": "Arsenal",
@@ -692,8 +692,8 @@
       "venueName": "Emirates Stadium",
       "badge": "未鎖，不計績效",
       "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "11-5-1",
-      "awayRecord": "3-4-10",
+      "homeRecord": "12-5-1",
+      "awayRecord": "3-4-11",
       "lineupGap": "官方先發未公布",
       "v1Preview": {
         "primaryMarket": "大 2.5",
@@ -734,25 +734,25 @@
       "recentFormSummary": {
         "home": {
           "sampleCount": 5,
-          "wins": 2,
-          "draws": 3,
+          "wins": 3,
+          "draws": 2,
           "losses": 0,
-          "gf": 10,
+          "gf": 11,
           "ga": 6,
-          "gd": 4,
+          "gd": 5,
           "wdlSeq": [
             "D",
+            "W",
+            "W",
             "D",
-            "W",
-            "W",
-            "D"
+            "W"
           ],
-          "wdlText": "2勝3和0負",
-          "goalsText": "進10 失6",
+          "wdlText": "3勝2和0負",
+          "goalsText": "進11 失6",
           "season": [
-            17,
-            29,
-            15
+            18,
+            31,
+            16
           ]
         },
         "away": {
@@ -761,21 +761,21 @@
           "draws": 1,
           "losses": 4,
           "gf": 1,
-          "ga": 11,
-          "gd": -10,
+          "ga": 13,
+          "gd": -12,
           "wdlSeq": [
             "L",
             "L",
             "L",
-            "L",
-            "D"
+            "D",
+            "L"
           ],
           "wdlText": "0勝1和4負",
-          "goalsText": "進1 失11",
+          "goalsText": "進1 失13",
           "season": [
-            17,
             18,
-            35
+            18,
+            39
           ]
         }
       },
@@ -790,7 +790,7 @@
       "previewRank": 5,
       "kickoffTaipei": "01/02 23:00",
       "kickoffUtc": "2027-01-02T15:00:00.000Z",
-      "dataCutoffTaipei": "2026-12-30 10:23",
+      "dataCutoffTaipei": "2026-12-31 10:07",
       "homeName": "布倫特福德",
       "awayName": "水晶宮",
       "homeEn": "Brentford",
@@ -798,8 +798,8 @@
       "venueName": "Gtech Community Stadium",
       "badge": "未鎖，不計績效",
       "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "6-8-3",
-      "awayRecord": "3-4-10",
+      "homeRecord": "7-8-3",
+      "awayRecord": "3-4-11",
       "lineupGap": "官方先發未公布",
       "v1Preview": {
         "primaryMarket": "大 2.5",
@@ -840,25 +840,25 @@
       "recentFormSummary": {
         "home": {
           "sampleCount": 5,
-          "wins": 1,
-          "draws": 3,
+          "wins": 2,
+          "draws": 2,
           "losses": 1,
-          "gf": 5,
+          "gf": 7,
           "ga": 6,
-          "gd": -1,
+          "gd": 1,
           "wdlSeq": [
-            "D",
             "D",
             "W",
             "L",
-            "D"
+            "D",
+            "W"
           ],
-          "wdlText": "1勝3和1負",
-          "goalsText": "進5 失6",
+          "wdlText": "2勝2和1負",
+          "goalsText": "進7 失6",
           "season": [
-            17,
-            29,
-            17
+            18,
+            32,
+            18
           ]
         },
         "away": {
@@ -866,22 +866,22 @@
           "wins": 1,
           "draws": 3,
           "losses": 1,
-          "gf": 9,
+          "gf": 8,
           "ga": 9,
-          "gd": 0,
+          "gd": -1,
           "wdlSeq": [
-            "L",
             "D",
             "W",
             "D",
-            "D"
+            "D",
+            "L"
           ],
           "wdlText": "1勝3和1負",
-          "goalsText": "進9 失9",
+          "goalsText": "進8 失9",
           "season": [
-            17,
+            18,
             23,
-            39
+            41
           ]
         }
       },
