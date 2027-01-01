@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "meta": {
-    "editionId": "2026-12-31:morning",
-    "periodDate": "2026-12-31",
-    "requestedPeriodDate": "2026-12-31",
-    "windowStartTaipei": "2026-12-31 08:00",
-    "windowEndTaipei": "2027-01-01 08:00",
+    "editionId": "2027-01-01:morning",
+    "periodDate": "2027-01-01",
+    "requestedPeriodDate": "2027-01-01",
+    "windowStartTaipei": "2027-01-01 08:00",
+    "windowEndTaipei": "2027-01-02 08:00",
     "timezone": "Asia/Taipei",
-    "publicState": "empty",
-    "statusReason": "八項指定賽事均已完成官方賽程核對，本期（08:00–次日 08:00 台北）確認無正式賽程。",
+    "publicState": "ready",
+    "statusReason": "已完成八賽事核對並於賽前鎖定 1 場（最多 5 場，不足按實數列示）。",
     "lockStatusLabel": "賽前已鎖定",
-    "lockedAtUtc": "2026-12-31T01:41:16.264Z",
-    "lockedAtTaipei": "2026-12-31 09:41",
-    "publishedAtUtc": "2026-12-31T20:21:36.238Z",
-    "publishedAtTaipei": "2027-01-01 04:21",
-    "dataAsOfTaipei": "2026-12-31 09:41",
-    "snapshotHash": "fba011312cd68f7aa73be487f9f7e23f3411d230cf9bee8157078bf066d2116f",
-    "snapshotShortHash": "fba011312cd6",
+    "lockedAtUtc": "2027-01-01T01:54:20.553Z",
+    "lockedAtTaipei": "2027-01-01 09:54",
+    "publishedAtUtc": "2027-01-01T01:54:20.686Z",
+    "publishedAtTaipei": "2027-01-01 09:54",
+    "dataAsOfTaipei": "2027-01-01 09:54",
+    "snapshotHash": "e8e6fdbcb9e10d075dcf5182d3c40b2a4bd94b67ad0eccc098f90dcf92321d53",
+    "snapshotShortHash": "e8e6fdbcb9e1",
     "modelVersion": "v1.0.0-poisson-independent",
     "rulesVersion": "v58-rebuild-2026-12-27",
     "latePublishDisclosed": false,
@@ -25,26 +25,26 @@
       "coverageStatus": "COMPLETE",
       "failedLeagueCodes": [],
       "counts": {
-        "discovered": 0,
+        "discovered": 2,
         "duplicates": 0,
-        "dedupedCandidates": 0,
-        "qualified": 0,
-        "disqualified": 0,
-        "selected": 0,
+        "dedupedCandidates": 2,
+        "qualified": 1,
+        "disqualified": 1,
+        "selected": 1,
         "notInTop5": 0
       },
       "leagues": [
         {
           "code": "eng.1",
           "nameZh": "英超",
-          "status": "NO_MATCHES",
-          "expectedCount": 0,
-          "fetchedCount": 0,
+          "status": "OK",
+          "expectedCount": 1,
+          "fetchedCount": 1,
           "excludedCount": 0,
           "excludeReasons": [],
-          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261230",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已查核 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 公開賽程，本期 0 場（休賽或無賽程）"
+          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261231",
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已擷取本期 1 場"
         },
         {
           "code": "esp.1",
@@ -54,9 +54,9 @@
           "fetchedCount": 0,
           "excludedCount": 0,
           "excludeReasons": [],
-          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261230",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已查核 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 公開賽程，本期 0 場（休賽或無賽程）"
+          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261231",
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已查核 2026-12-31, 2027-01-01, 2027-01-02, 2027-01-03 公開賽程，本期 0 場（休賽或無賽程）"
         },
         {
           "code": "ger.1",
@@ -66,9 +66,9 @@
           "fetchedCount": 0,
           "excludedCount": 0,
           "excludeReasons": [],
-          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261230",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已查核 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 公開賽程，本期 0 場（休賽或無賽程）"
+          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261231",
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已查核 2026-12-31, 2027-01-01, 2027-01-02, 2027-01-03 公開賽程，本期 0 場（休賽或無賽程）"
         },
         {
           "code": "ita.1",
@@ -78,9 +78,9 @@
           "fetchedCount": 0,
           "excludedCount": 0,
           "excludeReasons": [],
-          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261230",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已查核 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 公開賽程，本期 0 場（休賽或無賽程）"
+          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261231",
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已查核 2026-12-31, 2027-01-01, 2027-01-02, 2027-01-03 公開賽程，本期 0 場（休賽或無賽程）"
         },
         {
           "code": "fra.1",
@@ -90,9 +90,9 @@
           "fetchedCount": 0,
           "excludedCount": 0,
           "excludeReasons": [],
-          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261230",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已查核 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 公開賽程，本期 0 場（休賽或無賽程）"
+          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261231",
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已查核 2026-12-31, 2027-01-01, 2027-01-02, 2027-01-03 公開賽程，本期 0 場（休賽或無賽程）"
         },
         {
           "code": "uefa.champions",
@@ -102,9 +102,9 @@
           "fetchedCount": 0,
           "excludedCount": 0,
           "excludeReasons": [],
-          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261230",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已查核 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 公開賽程，本期 0 場（休賽或無賽程）"
+          "proofUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261231",
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已查核 2026-12-31, 2027-01-01, 2027-01-02, 2027-01-03 公開賽程，本期 0 場（休賽或無賽程）"
         },
         {
           "code": "jpn.1",
@@ -114,21 +114,21 @@
           "fetchedCount": 0,
           "excludedCount": 0,
           "excludeReasons": [],
-          "proofUrl": "https://www.jleague.jp/match/search/j1/202612/",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已雙重核對 ESPN J1 與 J.League 官網（202612），本期 0 場"
+          "proofUrl": "https://www.jleague.jp/match/search/j1/202701/",
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已雙重核對 ESPN J1 與 J.League 官網（202701），本期 0 場"
         },
         {
           "code": "jpn.emperor",
           "nameZh": "天皇盃",
-          "status": "NO_MATCHES",
-          "expectedCount": 0,
-          "fetchedCount": 0,
+          "status": "OK",
+          "expectedCount": 1,
+          "fetchedCount": 1,
           "excludedCount": 0,
           "excludeReasons": [],
           "proofUrl": "https://www.jfa.jp/match/emperorscup_2026/match/schedule.json",
-          "lastSuccessAt": "2026-12-31T01:41:15.033Z",
-          "note": "已查核 JFA 第 106 回天皇盃官方結構化賽程（87 場正賽），本期 0 場"
+          "lastSuccessAt": "2027-01-01T01:54:15.791Z",
+          "note": "已從 JFA 官方結構化賽程擷取天皇盃正賽 1 場"
         }
       ]
     },
@@ -136,11 +136,359 @@
       "count": 0,
       "market": null,
       "message": null,
-      "total": 0,
+      "total": 1,
       "triggered": false
     }
   },
-  "todayPicks": [],
+  "todayPicks": [
+    {
+      "rank": 1,
+      "fixtureId": "eng.1:401879182",
+      "competitionCode": "eng.1",
+      "competitionName": "英超",
+      "kickoffTaipei": "01/02 04:00",
+      "kickoffTaipeiFull": "2027-01-02 04:00",
+      "kickoffUtc": "2027-01-01T20:00:00.000Z",
+      "isKickedOff": false,
+      "prematchStatusLabel": "賽前鎖定",
+      "homeName": "里茲聯",
+      "homeNameEn": "Leeds United",
+      "awayName": "艾佛頓",
+      "awayNameEn": "Everton",
+      "venue": "Elland Road",
+      "primaryMarket": "主勝",
+      "primaryProb": 0.5681014474808971,
+      "threeWayTop": "主勝",
+      "probs": {
+        "home": 0.5681014474808971,
+        "draw": 0.24229954867889902,
+        "away": 0.18959900384020423,
+        "over25": 0.46075927280617685,
+        "under25": 0.5392407271938231
+      },
+      "displayPctThreeWay": {
+        "home": 57,
+        "draw": 24,
+        "away": 19
+      },
+      "modelLambdas": {
+        "home": 1.668956043956044,
+        "away": 0.848901098901099
+      },
+      "modeScore": "1-0",
+      "corners": {
+        "mean": 9.875,
+        "low": 6,
+        "high": 14,
+        "rangeText": "6–14"
+      },
+      "recentFormSummary": {
+        "home": {
+          "sampleCount": 5,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1,
+          "gf": 10,
+          "ga": 3,
+          "gd": 7,
+          "wdlSeq": [
+            "W",
+            "D",
+            "W",
+            "L",
+            "W"
+          ],
+          "wdlText": "3勝1和1負",
+          "goalsText": "進10 失3",
+          "season": [
+            18,
+            27,
+            14
+          ]
+        },
+        "away": {
+          "sampleCount": 5,
+          "wins": 0,
+          "draws": 2,
+          "losses": 3,
+          "gf": 4,
+          "ga": 8,
+          "gd": -4,
+          "wdlSeq": [
+            "D",
+            "L",
+            "L",
+            "L",
+            "D"
+          ],
+          "wdlText": "0勝2和3負",
+          "goalsText": "進4 失8",
+          "season": [
+            18,
+            18,
+            25
+          ]
+        }
+      },
+      "lineupStatus": "先發未公布",
+      "oddsStatus": "已去水對照",
+      "keyRisk": {
+        "factor": "官方先發尚未公布（依賽事節奏於賽前 60–120 分鐘起更新），陣容異動未進入 V1 數值",
+        "inModel": false
+      },
+      "infoGaps": [
+        {
+          "field": "lineup",
+          "reason": "NOT_PUBLISHED",
+          "label": "官方先發未公布"
+        },
+        {
+          "field": "injuries",
+          "reason": "NOT_PUBLISHED",
+          "label": "查無官方傷停公告"
+        }
+      ],
+      "marketSummary": {
+        "bookmaker": "DraftKings",
+        "bookmakerCount": 2,
+        "primaryFairProb": 0.5251974622456098,
+        "primaryEdgePp": 4.290398523528727,
+        "dispersionPp": 0.5999038971846504,
+        "quotedAtNote": "公開快照、報價時點未證",
+        "checkedAtTaipei": "2027-01-01 09:54",
+        "threeWayFair": {
+          "home": 0.5221979427596866,
+          "draw": 0.2696796887491339,
+          "away": 0.20812236849117946
+        },
+        "threeWayOdds": [
+          1.8333333333333335,
+          3.55,
+          4.6
+        ],
+        "ou25Fair": {
+          "over25": 0.46324269889224573,
+          "under25": 0.5367573011077543
+        },
+        "ou25Odds": [
+          2.05,
+          1.7692307692307692
+        ],
+        "threeWayDivergence": {
+          "divergent": false,
+          "modelTop": "主勝",
+          "marketTop": "主勝"
+        },
+        "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879182"
+      },
+      "details": {
+        "inModel": {
+          "stats": [
+            8,
+            15,
+            4,
+            9,
+            7,
+            15
+          ],
+          "corners": [
+            4.875,
+            5
+          ],
+          "cornerSampling": {
+            "homeCovered": 8,
+            "homeEligible": 8,
+            "awayCovered": 9,
+            "awayEligible": 9
+          },
+          "priors": [
+            1.5,
+            1.2
+          ],
+          "flags": {
+            "reverseVenue": false,
+            "neutralVenue": false,
+            "crossTier": false,
+            "venueBiasUncalibratedNote": null
+          },
+          "modeScore": "1-0",
+          "modeScoreProb": 0.13457160596116788
+        },
+        "referenceOnly": {
+          "recentForm": {
+            "home": {
+              "season": [
+                18,
+                27,
+                14
+              ],
+              "last": [
+                {
+                  "date": "2026-12-05",
+                  "side": "主",
+                  "opponent": "伊普斯維奇",
+                  "opponentEn": "Ipswich Town",
+                  "gf": 2,
+                  "ga": 1,
+                  "result": "W",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-12",
+                  "side": "客",
+                  "opponent": "利物浦",
+                  "opponentEn": "Liverpool",
+                  "gf": 0,
+                  "ga": 0,
+                  "result": "D",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-19",
+                  "side": "主",
+                  "opponent": "富勒姆",
+                  "opponentEn": "Fulham",
+                  "gf": 3,
+                  "ga": 0,
+                  "result": "W",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-26",
+                  "side": "客",
+                  "opponent": "阿斯頓維拉",
+                  "opponentEn": "Aston Villa",
+                  "gf": 0,
+                  "ga": 2,
+                  "result": "L",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-29",
+                  "side": "客",
+                  "opponent": "赫爾城",
+                  "opponentEn": "Hull City",
+                  "gf": 5,
+                  "ga": 0,
+                  "result": "W",
+                  "competition": "eng.1"
+                }
+              ]
+            },
+            "away": {
+              "season": [
+                18,
+                18,
+                25
+              ],
+              "last": [
+                {
+                  "date": "2026-12-06",
+                  "side": "主",
+                  "opponent": "富勒姆",
+                  "opponentEn": "Fulham",
+                  "gf": 2,
+                  "ga": 2,
+                  "result": "D",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-13",
+                  "side": "客",
+                  "opponent": "布萊頓",
+                  "opponentEn": "Brighton & Hove Albion",
+                  "gf": 1,
+                  "ga": 2,
+                  "result": "L",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-20",
+                  "side": "客",
+                  "opponent": "諾丁漢森林",
+                  "opponentEn": "Nottingham Forest",
+                  "gf": 1,
+                  "ga": 2,
+                  "result": "L",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-26",
+                  "side": "主",
+                  "opponent": "桑德蘭",
+                  "opponentEn": "Sunderland",
+                  "gf": 0,
+                  "ga": 2,
+                  "result": "L",
+                  "competition": "eng.1"
+                },
+                {
+                  "date": "2026-12-29",
+                  "side": "主",
+                  "opponent": "曼城",
+                  "opponentEn": "Manchester City",
+                  "gf": 0,
+                  "ga": 0,
+                  "result": "D",
+                  "competition": "eng.1"
+                }
+              ]
+            }
+          },
+          "lineupText": "官方先發未公布（距開賽約 1086 分，通常於開賽前 75 分起發布）",
+          "injuryStatus": "NO_ANNOUNCEMENT",
+          "injuryNotes": [],
+          "crossVerificationNote": "主客場次與進失球（主 8場 15:4／客 9場 7:15）與 footballtables.org 二手分表 100% 核對一致",
+          "sampleLeagueNote": null
+        },
+        "sources": [
+          {
+            "provider": "espn.api",
+            "fieldName": "fixture_schedule",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270101",
+            "checkedAtTaipei": "2027-01-01 09:54"
+          },
+          {
+            "provider": "espn.api",
+            "fieldName": "away_team_schedule",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/368/schedule",
+            "checkedAtTaipei": "2027-01-01 09:54"
+          },
+          {
+            "provider": "espn.api",
+            "fieldName": "home_team_schedule",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/357/schedule",
+            "checkedAtTaipei": "2027-01-01 09:54"
+          },
+          {
+            "provider": "espn.api.boxscore",
+            "fieldName": "away_at_away_won_corners_reconstructed",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/368/schedule",
+            "checkedAtTaipei": "2027-01-01 09:54"
+          },
+          {
+            "provider": "espn.api.boxscore",
+            "fieldName": "home_at_home_won_corners_reconstructed",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/357/schedule",
+            "checkedAtTaipei": "2027-01-01 09:54"
+          },
+          {
+            "provider": "espn.api.summary",
+            "fieldName": "prematch_odds_and_rosters",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879182",
+            "checkedAtTaipei": "2027-01-01 09:54"
+          },
+          {
+            "provider": "espn.core.odds",
+            "fieldName": "multi_bookmaker_prematch_odds",
+            "url": "https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/events/401879182/competitions/401879182/odds",
+            "checkedAtTaipei": "2027-01-01 09:54"
+          }
+        ],
+        "checkedAtTaipei": "2027-01-01 09:54"
+      }
+    }
+  ],
   "disqualifiedSummary": [],
   "latestReview": {
     "periodDate": "2026-12-30",
@@ -252,10 +600,39 @@
       "hitRateText": "40.0%",
       "settledBatches": 1,
       "settledMatches": 5,
-      "pendingBatches": 0,
-      "pendingMatches": 0
+      "pendingBatches": 1,
+      "pendingMatches": 1
     },
     "batches": [
+      {
+        "periodDate": "2027-01-01",
+        "editionId": "2027-01-01:morning",
+        "isCurrentPeriod": true,
+        "statusType": "pending",
+        "badgeText": "待結算 1 場",
+        "lockedCount": 1,
+        "decidedCount": 0,
+        "hitCount": 0,
+        "pendingCount": 1,
+        "items": [
+          {
+            "rank": 1,
+            "competitionName": "英超",
+            "officialKickoffTaipei": "2027-01-02 04:00",
+            "kickoffLabel": "賽前排定",
+            "homeName": "里茲聯",
+            "awayName": "艾佛頓",
+            "primaryMarket": "主勝",
+            "primaryProb": 0.5681014474808971,
+            "scoreText": "待完場（90分口徑）",
+            "cornersText": "預估 9.9（區間 6–14）",
+            "resultBadge": "待結算",
+            "deviationText": "已於 2027-01-01 09:54 賽前鎖定，待官方 90 分鐘完場報告後自動結算並歸納偏差。",
+            "evidenceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270101",
+            "nextTestSummary": "待完場結算後建立下一驗證假設"
+          }
+        ]
+      },
       {
         "periodDate": "2026-12-30",
         "editionId": "2026-12-30:morning",
