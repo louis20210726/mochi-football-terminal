@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "editionId": "2027-01-01:morning",
-  "periodDate": "2027-01-01",
-  "snapshotHash": "e8e6fdbcb9e10d075dcf5182d3c40b2a4bd94b67ad0eccc098f90dcf92321d53",
-  "assetPath": "data/editions/2027-01-01_morning-559fc69c81.json",
-  "assetSha256": "559fc69c81b069e2466190208bfd7062e30bb3d01e950c107b58487bbd7070e6",
-  "publishedAtUtc": "2027-01-01T20:38:44.711Z",
-  "publishedAtTaipei": "2027-01-02 04:38",
+  "editionId": "2027-01-02:morning",
+  "periodDate": "2027-01-02",
+  "snapshotHash": "a20a835e77eb61d47d5ed849254cac72f1048f62cfda150f1b26e94e10dc5503",
+  "assetPath": "data/editions/2027-01-02_morning-f84e613478.json",
+  "assetSha256": "f84e6134781fb5a32a05ccbf2762d5c9a1ae4896fd618e1636db1bba5890170f",
+  "publishedAtUtc": "2027-01-02T01:57:55.277Z",
+  "publishedAtTaipei": "2027-01-02 09:57",
   "publicState": "ready"
 }
