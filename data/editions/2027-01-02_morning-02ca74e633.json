@@ -12,8 +12,8 @@
     "lockStatusLabel": "賽前已鎖定",
     "lockedAtUtc": "2027-01-02T01:57:55.058Z",
     "lockedAtTaipei": "2027-01-02 09:57",
-    "publishedAtUtc": "2027-01-02T01:57:55.277Z",
-    "publishedAtTaipei": "2027-01-02 09:57",
+    "publishedAtUtc": "2027-01-02T02:24:28.608Z",
+    "publishedAtTaipei": "2027-01-02 10:24",
     "dataAsOfTaipei": "2027-01-02 09:57",
     "snapshotHash": "a20a835e77eb61d47d5ed849254cac72f1048f62cfda150f1b26e94e10dc5503",
     "snapshotShortHash": "a20a835e77eb",
@@ -2033,189 +2033,189 @@
   },
   "preview": [
     {
-      "fixtureId": "eng.1:401878728",
-      "competitionCode": "eng.1",
-      "competitionName": "英超",
-      "roundLabel": "2026-27-english-premier-league",
-      "targetPeriodDate": "2027-01-02",
+      "fixtureId": "esp.1:401882749",
+      "competitionCode": "esp.1",
+      "competitionName": "西甲",
+      "roundLabel": "2026-27-laliga",
+      "targetPeriodDate": "2027-01-03",
       "previewRank": 1,
-      "kickoffTaipei": "01/02 20:30",
-      "kickoffUtc": "2027-01-02T12:30:00.000Z",
-      "dataCutoffTaipei": "2027-01-01 10:23",
-      "homeName": "布萊頓",
-      "awayName": "曼聯",
-      "homeEn": "Brighton & Hove Albion",
-      "awayEn": "Manchester United",
-      "venueName": "American Express Stadium",
+      "kickoffTaipei": "01/03 23:15",
+      "kickoffUtc": "2027-01-03T15:15:00.000Z",
+      "dataCutoffTaipei": "2027-01-02 10:24",
+      "homeName": "皇家馬德里",
+      "awayName": "赫塔費",
+      "homeEn": "Real Madrid",
+      "awayEn": "Getafe",
+      "venueName": "Santiago Bernabéu",
       "badge": "未鎖，不計績效",
       "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "10-4-4",
-      "awayRecord": "4-5-9",
+      "homeRecord": "14-1-3",
+      "awayRecord": "4-4-9",
       "lineupGap": "官方先發未公布",
       "v1Preview": {
         "primaryMarket": "主勝",
-        "primaryProb": 0.6517127704873943,
+        "primaryProb": 0.7108594577416748,
         "threeWayTop": "主勝",
         "probs": {
-          "home": 0.6517127704873943,
-          "draw": 0.20228363077546196,
-          "away": 0.14600359873714425,
-          "over25": 0.5514261338639318,
-          "under25": 0.4485738661360682
+          "home": 0.7108594577416748,
+          "draw": 0.18280721306112768,
+          "away": 0.10633332919719779,
+          "over25": 0.5414750591897503,
+          "under25": 0.45852494081024975
         },
         "displayPctThreeWay": {
-          "home": 65,
-          "draw": 20,
-          "away": 15
+          "home": 71,
+          "draw": 18,
+          "away": 11
         },
         "modeScore": "2-0",
         "lambdas": {
-          "home": 2.042582417582418,
-          "away": 0.8461538461538461
+          "home": 2.1538461538461537,
+          "away": 0.6923076923076923
         },
         "corners": {
-          "mean": 12.222222222222221,
-          "low": 8,
-          "high": 17,
-          "rangeText": "8–17"
+          "mean": 11.375,
+          "low": 7,
+          "high": 16,
+          "rangeText": "7–16"
         },
         "stats": [
           8,
-          21,
-          3,
-          9,
+          25,
+          6,
           8,
-          19
+          0,
+          16
         ]
       },
       "recentFormSummary": {
         "home": {
           "sampleCount": 5,
           "wins": 3,
-          "draws": 2,
-          "losses": 0,
-          "gf": 11,
-          "ga": 2,
-          "gd": 9,
+          "draws": 1,
+          "losses": 1,
+          "gf": 14,
+          "ga": 3,
+          "gd": 11,
           "wdlSeq": [
+            "L",
+            "W",
             "D",
             "W",
-            "W",
-            "W",
-            "D"
+            "W"
           ],
-          "wdlText": "3勝2和0負",
-          "goalsText": "進11 失2",
+          "wdlText": "3勝1和1負",
+          "goalsText": "進14 失3",
           "season": [
             18,
-            37,
-            12
+            47,
+            14
           ]
         },
         "away": {
           "sampleCount": 5,
-          "wins": 3,
-          "draws": 0,
-          "losses": 2,
-          "gf": 10,
-          "ga": 6,
-          "gd": 4,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3,
+          "gf": 1,
+          "ga": 8,
+          "gd": -7,
           "wdlSeq": [
-            "W",
+            "L",
+            "D",
             "L",
             "L",
-            "W",
             "W"
           ],
-          "wdlText": "3勝0和2負",
-          "goalsText": "進10 失6",
+          "wdlText": "1勝1和3負",
+          "goalsText": "進1 失8",
           "season": [
-            18,
-            25,
-            35
+            17,
+            9,
+            26
           ]
         }
       },
-      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270102"
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20270103"
     },
     {
-      "fixtureId": "esp.1:401882748",
-      "competitionCode": "esp.1",
-      "competitionName": "西甲",
-      "roundLabel": "2026-27-laliga",
-      "targetPeriodDate": "2027-01-02",
+      "fixtureId": "ita.1:401874793",
+      "competitionCode": "ita.1",
+      "competitionName": "義甲",
+      "roundLabel": "2026-27-italian-serie-a",
+      "targetPeriodDate": "2027-01-03",
       "previewRank": 2,
-      "kickoffTaipei": "01/03 01:30",
-      "kickoffUtc": "2027-01-02T17:30:00.000Z",
-      "dataCutoffTaipei": "2027-01-01 10:23",
-      "homeName": "皇家社會",
-      "awayName": "奧薩蘇納",
-      "homeEn": "Real Sociedad",
-      "awayEn": "Osasuna",
-      "venueName": "Reale Arena",
+      "kickoffTaipei": "01/03 19:30",
+      "kickoffUtc": "2027-01-03T11:30:00.000Z",
+      "dataCutoffTaipei": "2027-01-02 10:24",
+      "homeName": "國際米蘭",
+      "awayName": "薩索羅",
+      "homeEn": "Internazionale",
+      "awayEn": "Sassuolo",
+      "venueName": "San Siro",
       "badge": "未鎖，不計績效",
       "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "8-1-9",
-      "awayRecord": "5-4-8",
+      "homeRecord": "11-4-1",
+      "awayRecord": "4-3-9",
       "lineupGap": "官方先發未公布",
       "v1Preview": {
         "primaryMarket": "大 2.5",
-        "primaryProb": 0.627330198627315,
+        "primaryProb": 0.6572830586595745,
         "threeWayTop": "主勝",
         "probs": {
-          "home": 0.5275342891168966,
-          "draw": 0.22022542998921357,
-          "away": 0.25224028089389017,
-          "over25": 0.627330198627315,
-          "under25": 0.372669801372685
+          "home": 0.6170866684499627,
+          "draw": 0.1961806846890677,
+          "away": 0.18673264686096963,
+          "over25": 0.6572830586595745,
+          "under25": 0.3427169413404255
         },
         "displayPctThreeWay": {
-          "home": 53,
-          "draw": 22,
-          "away": 25
+          "home": 62,
+          "draw": 19,
+          "away": 19
         },
-        "modeScore": "1-1",
+        "modeScore": "2-1",
         "lambdas": {
-          "home": 1.9464285714285714,
-          "away": 1.2884615384615383
+          "home": 2.230769230769231,
+          "away": 1.1538461538461537
         },
         "corners": {
-          "mean": 9.055555555555555,
-          "low": 5,
-          "high": 13,
-          "rangeText": "5–13"
+          "mean": 10.125,
+          "low": 6,
+          "high": 14,
+          "rangeText": "6–14"
         },
         "stats": [
-          9,
-          12,
-          15,
+          8,
+          26,
+          10,
           8,
           8,
-          25
+          17
         ]
       },
       "recentFormSummary": {
         "home": {
           "sampleCount": 5,
-          "wins": 1,
-          "draws": 0,
-          "losses": 4,
-          "gf": 5,
-          "ga": 14,
-          "gd": -9,
+          "wins": 2,
+          "draws": 3,
+          "losses": 0,
+          "gf": 20,
+          "ga": 12,
+          "gd": 8,
           "wdlSeq": [
-            "L",
-            "L",
-            "L",
+            "D",
             "W",
-            "L"
+            "D",
+            "D",
+            "W"
           ],
-          "wdlText": "1勝0和4負",
-          "goalsText": "進5 失14",
+          "wdlText": "2勝3和0負",
+          "goalsText": "進20 失12",
           "season": [
-            18,
-            28,
-            37
+            16,
+            48,
+            25
           ]
         },
         "away": {
@@ -2223,57 +2223,163 @@
           "wins": 2,
           "draws": 1,
           "losses": 2,
-          "gf": 5,
-          "ga": 9,
-          "gd": -4,
+          "gf": 6,
+          "ga": 5,
+          "gd": 1,
           "wdlSeq": [
-            "W",
-            "D",
-            "W",
             "L",
-            "L"
+            "D",
+            "L",
+            "W",
+            "W"
           ],
           "wdlText": "2勝1和2負",
-          "goalsText": "進5 失9",
+          "goalsText": "進6 失5",
           "season": [
-            17,
-            17,
-            32
+            16,
+            22,
+            34
           ]
         }
       },
-      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20270102"
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20270103"
     },
     {
-      "fixtureId": "esp.1:401882753",
-      "competitionCode": "esp.1",
-      "competitionName": "西甲",
-      "roundLabel": "2026-27-laliga",
-      "targetPeriodDate": "2027-01-02",
+      "fixtureId": "eng.1:401879183",
+      "competitionCode": "eng.1",
+      "competitionName": "英超",
+      "roundLabel": "2026-27-english-premier-league",
+      "targetPeriodDate": "2027-01-03",
       "previewRank": 3,
-      "kickoffTaipei": "01/02 23:15",
-      "kickoffUtc": "2027-01-02T15:15:00.000Z",
-      "dataCutoffTaipei": "2027-01-01 10:23",
-      "homeName": "萊萬特",
-      "awayName": "瓦倫西亞",
-      "homeEn": "Levante",
-      "awayEn": "Valencia",
-      "venueName": "Estadi Ciutat de València",
+      "kickoffTaipei": "01/03 22:00",
+      "kickoffUtc": "2027-01-03T14:00:00.000Z",
+      "dataCutoffTaipei": "2027-01-02 10:24",
+      "homeName": "切爾西",
+      "awayName": "紐卡索聯",
+      "homeEn": "Chelsea",
+      "awayEn": "Newcastle United",
+      "venueName": "Stamford Bridge",
       "badge": "未鎖，不計績效",
       "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "2-7-8",
-      "awayRecord": "4-5-8",
+      "homeRecord": "9-2-7",
+      "awayRecord": "7-5-6",
       "lineupGap": "官方先發未公布",
       "v1Preview": {
         "primaryMarket": "大 2.5",
-        "primaryProb": 0.6184885405842161,
+        "primaryProb": 0.6153170606736755,
+        "threeWayTop": "主勝",
+        "probs": {
+          "home": 0.39569561680913745,
+          "draw": 0.23509989142313614,
+          "away": 0.3692044917677262,
+          "over25": 0.6153170606736755,
+          "under25": 0.38468293932632447
+        },
+        "displayPctThreeWay": {
+          "home": 40,
+          "draw": 23,
+          "away": 37
+        },
+        "modeScore": "1-1",
+        "lambdas": {
+          "home": 1.6195054945054945,
+          "away": 1.5576923076923077
+        },
+        "corners": {
+          "mean": 11.694444444444445,
+          "low": 7,
+          "high": 16,
+          "rangeText": "7–16"
+        },
+        "stats": [
+          9,
+          19,
+          15,
+          8,
+          15,
+          10
+        ]
+      },
+      "recentFormSummary": {
+        "home": {
+          "sampleCount": 5,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1,
+          "gf": 13,
+          "ga": 6,
+          "gd": 7,
+          "wdlSeq": [
+            "W",
+            "D",
+            "L",
+            "W",
+            "W"
+          ],
+          "wdlText": "3勝1和1負",
+          "goalsText": "進13 失6",
+          "season": [
+            18,
+            37,
+            30
+          ]
+        },
+        "away": {
+          "sampleCount": 5,
+          "wins": 2,
+          "draws": 1,
+          "losses": 2,
+          "gf": 10,
+          "ga": 6,
+          "gd": 4,
+          "wdlSeq": [
+            "L",
+            "W",
+            "W",
+            "L",
+            "D"
+          ],
+          "wdlText": "2勝1和2負",
+          "goalsText": "進10 失6",
+          "season": [
+            18,
+            28,
+            25
+          ]
+        }
+      },
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270103"
+    },
+    {
+      "fixtureId": "esp.1:401882751",
+      "competitionCode": "esp.1",
+      "competitionName": "西甲",
+      "roundLabel": "2026-27-laliga",
+      "targetPeriodDate": "2027-01-03",
+      "previewRank": 4,
+      "kickoffTaipei": "01/04 01:30",
+      "kickoffUtc": "2027-01-03T17:30:00.000Z",
+      "dataCutoffTaipei": "2027-01-02 10:24",
+      "homeName": "桑坦德競技",
+      "awayName": "畢爾包競技",
+      "homeEn": "Racing Santander",
+      "awayEn": "Athletic Club",
+      "venueName": "El Sardineros",
+      "badge": "未鎖，不計績效",
+      "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
+      "homeRecord": "6-3-8",
+      "awayRecord": "7-6-4",
+      "lineupGap": "官方先發未公布",
+      "v1Preview": {
+        "primaryMarket": "大 2.5",
+        "primaryProb": 0.6021579278872091,
         "threeWayTop": "客勝",
         "probs": {
-          "home": 0.3745040402513426,
-          "draw": 0.23454236593705033,
-          "away": 0.39095359381160766,
-          "over25": 0.6184885405842161,
-          "under25": 0.3815114594157839
+          "home": 0.3727851973742534,
+          "draw": 0.2377982078826887,
+          "away": 0.38941659474305723,
+          "over25": 0.6021579278872091,
+          "under25": 0.3978420721127909
         },
         "displayPctThreeWay": {
           "home": 37,
@@ -2282,33 +2388,162 @@
         },
         "modeScore": "1-1",
         "lambdas": {
-          "home": 1.5769230769230769,
-          "away": 1.6153846153846154
+          "home": 1.5384615384615385,
+          "away": 1.576923076923077
         },
         "corners": {
-          "mean": 8.125,
-          "low": 5,
-          "high": 12,
-          "rangeText": "5–12"
+          "mean": 12.625,
+          "low": 8,
+          "high": 17,
+          "rangeText": "8–17"
         },
         "stats": [
           8,
-          18,
-          19,
+          15,
+          15,
           8,
+          14,
+          10
+        ]
+      },
+      "recentFormSummary": {
+        "home": {
+          "sampleCount": 5,
+          "wins": 2,
+          "draws": 1,
+          "losses": 2,
+          "gf": 8,
+          "ga": 10,
+          "gd": -2,
+          "wdlSeq": [
+            "W",
+            "W",
+            "L",
+            "D",
+            "L"
+          ],
+          "wdlText": "2勝1和2負",
+          "goalsText": "進8 失10",
+          "season": [
+            17,
+            25,
+            40
+          ]
+        },
+        "away": {
+          "sampleCount": 5,
+          "wins": 3,
+          "draws": 2,
+          "losses": 0,
+          "gf": 13,
+          "ga": 6,
+          "gd": 7,
+          "wdlSeq": [
+            "W",
+            "D",
+            "W",
+            "D",
+            "W"
+          ],
+          "wdlText": "3勝2和0負",
+          "goalsText": "進13 失6",
+          "season": [
+            17,
+            28,
+            18
+          ]
+        }
+      },
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20270103"
+    },
+    {
+      "fixtureId": "esp.1:401882752",
+      "competitionCode": "esp.1",
+      "competitionName": "西甲",
+      "roundLabel": "2026-27-laliga",
+      "targetPeriodDate": "2027-01-03",
+      "previewRank": 5,
+      "kickoffTaipei": "01/04 01:30",
+      "kickoffUtc": "2027-01-03T17:30:00.000Z",
+      "dataCutoffTaipei": "2027-01-02 10:24",
+      "homeName": "馬拉加",
+      "awayName": "艾爾切",
+      "homeEn": "Málaga",
+      "awayEn": "Elche",
+      "venueName": "La Rosaleda",
+      "badge": "未鎖，不計績效",
+      "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
+      "homeRecord": "0-5-12",
+      "awayRecord": "2-6-9",
+      "lineupGap": "官方先發未公布",
+      "v1Preview": {
+        "primaryMarket": "大 2.5",
+        "primaryProb": 0.5721778571985303,
+        "threeWayTop": "客勝",
+        "probs": {
+          "home": 0.29525735128023023,
+          "draw": 0.2389914728880892,
+          "away": 0.46575117583168074,
+          "over25": 0.5721778571985303,
+          "under25": 0.4278221428014697
+        },
+        "displayPctThreeWay": {
+          "home": 29,
+          "draw": 24,
+          "away": 47
+        },
+        "modeScore": "1-1",
+        "lambdas": {
+          "home": 1.2953296703296702,
+          "away": 1.6840659340659339
+        },
+        "corners": {
+          "mean": 10.541666666666668,
+          "low": 7,
+          "high": 15,
+          "rangeText": "7–15"
+        },
+        "stats": [
+          8,
+          9,
+          22,
+          9,
           11,
-          8
+          11
         ]
       },
       "recentFormSummary": {
         "home": {
           "sampleCount": 5,
           "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "gf": 6,
+          "ga": 20,
+          "gd": -14,
+          "wdlSeq": [
+            "L",
+            "L",
+            "L",
+            "L",
+            "L"
+          ],
+          "wdlText": "0勝0和5負",
+          "goalsText": "進6 失20",
+          "season": [
+            17,
+            15,
+            43
+          ]
+        },
+        "away": {
+          "sampleCount": 5,
+          "wins": 0,
           "draws": 2,
           "losses": 3,
-          "gf": 6,
-          "ga": 10,
-          "gd": -4,
+          "gf": 3,
+          "ga": 8,
+          "gd": -5,
           "wdlSeq": [
             "D",
             "L",
@@ -2317,250 +2552,15 @@
             "L"
           ],
           "wdlText": "0勝2和3負",
-          "goalsText": "進6 失10",
+          "goalsText": "進3 失8",
           "season": [
             17,
-            22,
-            31
-          ]
-        },
-        "away": {
-          "sampleCount": 5,
-          "wins": 2,
-          "draws": 2,
-          "losses": 1,
-          "gf": 7,
-          "ga": 5,
-          "gd": 2,
-          "wdlSeq": [
-            "W",
-            "D",
-            "W",
-            "D",
-            "L"
-          ],
-          "wdlText": "2勝2和1負",
-          "goalsText": "進7 失5",
-          "season": [
             17,
-            15,
-            25
+            28
           ]
         }
       },
-      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20270102"
-    },
-    {
-      "fixtureId": "eng.1:401879179",
-      "competitionCode": "eng.1",
-      "competitionName": "英超",
-      "roundLabel": "2026-27-english-premier-league",
-      "targetPeriodDate": "2027-01-02",
-      "previewRank": 4,
-      "kickoffTaipei": "01/02 23:00",
-      "kickoffUtc": "2027-01-02T15:00:00.000Z",
-      "dataCutoffTaipei": "2027-01-01 10:23",
-      "homeName": "諾丁漢森林",
-      "awayName": "富勒姆",
-      "homeEn": "Nottingham Forest",
-      "awayEn": "Fulham",
-      "venueName": "The City Ground",
-      "badge": "未鎖，不計績效",
-      "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "4-7-7",
-      "awayRecord": "2-7-9",
-      "lineupGap": "官方先發未公布",
-      "v1Preview": {
-        "primaryMarket": "小 2.5",
-        "primaryProb": 0.6170471049507806,
-        "threeWayTop": "主勝",
-        "probs": {
-          "home": 0.4302590591545654,
-          "draw": 0.2855934943376995,
-          "away": 0.2841474465077358,
-          "over25": 0.3829528950492193,
-          "under25": 0.6170471049507806
-        },
-        "displayPctThreeWay": {
-          "home": 43,
-          "draw": 29,
-          "away": 28
-        },
-        "modeScore": "1-0",
-        "lambdas": {
-          "home": 1.2568681318681318,
-          "away": 0.9642857142857143
-        },
-        "corners": {
-          "mean": 8.777777777777779,
-          "low": 5,
-          "high": 13,
-          "rangeText": "5–13"
-        },
-        "stats": [
-          8,
-          8,
-          7,
-          9,
-          7,
-          11
-        ]
-      },
-      "recentFormSummary": {
-        "home": {
-          "sampleCount": 5,
-          "wins": 1,
-          "draws": 3,
-          "losses": 1,
-          "gf": 6,
-          "ga": 7,
-          "gd": -1,
-          "wdlSeq": [
-            "D",
-            "D",
-            "W",
-            "L",
-            "D"
-          ],
-          "wdlText": "1勝3和1負",
-          "goalsText": "進6 失7",
-          "season": [
-            18,
-            19,
-            25
-          ]
-        },
-        "away": {
-          "sampleCount": 5,
-          "wins": 0,
-          "draws": 1,
-          "losses": 4,
-          "gf": 3,
-          "ga": 13,
-          "gd": -10,
-          "wdlSeq": [
-            "D",
-            "L",
-            "L",
-            "L",
-            "L"
-          ],
-          "wdlText": "0勝1和4負",
-          "goalsText": "進3 失13",
-          "season": [
-            18,
-            16,
-            29
-          ]
-        }
-      },
-      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270102"
-    },
-    {
-      "fixtureId": "eng.1:401879185",
-      "competitionCode": "eng.1",
-      "competitionName": "英超",
-      "roundLabel": "2026-27-english-premier-league",
-      "targetPeriodDate": "2027-01-02",
-      "previewRank": 5,
-      "kickoffTaipei": "01/02 23:00",
-      "kickoffUtc": "2027-01-02T15:00:00.000Z",
-      "dataCutoffTaipei": "2027-01-01 10:23",
-      "homeName": "兵工廠",
-      "awayName": "伊普斯維奇",
-      "homeEn": "Arsenal",
-      "awayEn": "Ipswich Town",
-      "venueName": "Emirates Stadium",
-      "badge": "未鎖，不計績效",
-      "note": "通過 V1 樣本與機率計算之預研前五（未鎖定、不計績效；正式鎖單依各期當日 06:00 為準）。",
-      "homeRecord": "12-5-1",
-      "awayRecord": "3-4-11",
-      "lineupGap": "官方先發未公布",
-      "v1Preview": {
-        "primaryMarket": "大 2.5",
-        "primaryProb": 0.6158950190086718,
-        "threeWayTop": "主勝",
-        "probs": {
-          "home": 0.6114540700241178,
-          "draw": 0.20398399359126743,
-          "away": 0.18456193638461482,
-          "over25": 0.6158950190086718,
-          "under25": 0.38410498099132817
-        },
-        "displayPctThreeWay": {
-          "home": 61,
-          "draw": 20,
-          "away": 19
-        },
-        "modeScore": "2-1",
-        "lambdas": {
-          "home": 2.1085164835164836,
-          "away": 1.0714285714285714
-        },
-        "corners": {
-          "mean": 9.916666666666666,
-          "low": 6,
-          "high": 14,
-          "rangeText": "6–14"
-        },
-        "stats": [
-          8,
-          19,
-          7,
-          9,
-          10,
-          23
-        ]
-      },
-      "recentFormSummary": {
-        "home": {
-          "sampleCount": 5,
-          "wins": 3,
-          "draws": 2,
-          "losses": 0,
-          "gf": 11,
-          "ga": 6,
-          "gd": 5,
-          "wdlSeq": [
-            "D",
-            "W",
-            "W",
-            "D",
-            "W"
-          ],
-          "wdlText": "3勝2和0負",
-          "goalsText": "進11 失6",
-          "season": [
-            18,
-            31,
-            16
-          ]
-        },
-        "away": {
-          "sampleCount": 5,
-          "wins": 0,
-          "draws": 1,
-          "losses": 4,
-          "gf": 1,
-          "ga": 13,
-          "gd": -12,
-          "wdlSeq": [
-            "L",
-            "L",
-            "L",
-            "D",
-            "L"
-          ],
-          "wdlText": "0勝1和4負",
-          "goalsText": "進1 失13",
-          "season": [
-            18,
-            18,
-            39
-          ]
-        }
-      },
-      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270102"
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20270103"
     }
   ]
 }
